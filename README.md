@@ -17,6 +17,26 @@ inequality and wrote that Conjecture 177 "remains open".
 
 `paper/graffiti-lean-paper.html` explains the proofs, the methods and the code.
 
+## Partial results on the crystal uniqueness conjecture (still open)
+
+An odd number n = ab with a, b > 1 is a *crystal* if (a+1)(b+1) divides (a+b)². Abrate, Barbero,
+Cerruti and Murru (*The biharmonic mean*, Mathematical Reports 18(68) (2016) 483–495,
+arXiv:1601.03081) conjectured that the components {a, b} of a crystal are unique. The conjecture is
+in formal-conjectures as `Arxiv.«1601.03081».crystals_components_unique`, part of the FC100 open
+benchmark. **We did not settle it.** What we proved and checked:
+
+| Result | Status | Lean |
+|---|---|---|
+| Every crystal satisfies (a+b) \| (ab+1); with u = (ab+1)/(a+b), also (u+1) \| (a+b) and n+1 = w·u·(u+1), where w = (a+b)²/((a+1)(b+1)) | Proved (Vieta descent) | `Crystal.dvd_iff_exists` |
+| The hypothesis "n odd" is redundant: (a+1)(b+1) \| (a+b)² with a, b > 1 forces a and b odd | Proved | `Crystal.isCrystalWithComponents_of_dvd` |
+| **Theorem A:** two crystal decompositions of the same n whose parameters w, w′ have w·w′ a perfect square are equal | Proved | `Crystal.crystals_components_unique_of_isSquare` |
+| No n with n + 1 ≤ 10^36 has two crystal decompositions | Computer check (`search/crystal/famcheck3.c`) | — |
+| Every crystal lies in a one-parameter family given by a linear recurrence; the conjecture is equivalent to infinitely many Diophantine equations, one per pair of family indices; the pair (1,4) has no solutions (Runge's method) | Written proofs by the agents (`notes/crystal/`), not checked in Lean | — |
+
+The remaining case (w, w′ in different square classes) reduces to generalized Pell equations whose
+common solutions look like a problem for linear forms in logarithms (Baker's method), so it is
+beyond the elementary methods used here. `notes/crystal/` has the details.
+
 ## The Lean code (`lean/`)
 
 - `WOWII177/` (8 files): the proof of Conjecture 177. `Main.lean` proves a stronger statement,
@@ -24,6 +44,9 @@ inequality and wrote that Conjecture 177 "remains open".
   with the definitions of [formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
   (`Ls`, `b`, `secondSmallestDegree`), using the equivalence in `Compat.lean`.
 - `WOWII449/`, `WOWII133/`, `WOWIIDisproofs/`: the other results in the table.
+- `Crystal/` (4 files): the crystal partial results. `Basic.lean` has the Vieta lemma and the
+  criterion, `Parity.lean` the parity result, `TheoremA.lean` Theorem A, and `Bridge.lean` restates
+  them with formal-conjectures' `IsCrystalWithComponents`.
 - `Audit.lean`: prints the axioms behind every main theorem.
 
 There is no `sorry`, no `native_decide` and no extra axiom. Every main theorem depends only on
@@ -36,12 +59,12 @@ Install [elan](https://github.com/leanprover/elan). Then:
 ```sh
 cd lean
 lake exe cache get        # download the prebuilt Mathlib
-lake build                # builds WOWII177, WOWII449, WOWII133 and WOWIIDisproofs
+lake build                # builds WOWII177, WOWII449, WOWII133, WOWIIDisproofs and Crystal
 lake env lean Audit.lean  # axiom audit
 ```
 
 The toolchain is Lean 4.33.1 with Mathlib v4.33.1. The project depends on formal-conjectures,
-pinned to commit `599cfdf`. With Mathlib downloaded, the four libraries build in about a minute and a half,
+pinned to commit `599cfdf`. With Mathlib downloaded, the five libraries build in a few minutes,
 with no errors and no warnings.
 
 ## Search and checking programs (`search/`)
@@ -57,6 +80,8 @@ on standard input or from files in a `db/` folder.
   (`pycheck.py`) and an equality counter (`eq177.c`).
 - `c133/`, `scout/`: the exploration code for Conjecture 133 and for the screen of the
   conjecture list.
+- `crystal/`: the crystal collision check up to 10^36 (`famcheck3.c`, run as `./famcheck3 36`),
+  the brute-force check of the reductions (`verify_red.py`), and the theorists' scripts.
 
 Example: `cd search/c177 && gcc -O2 -o verify_all verify_all.c && ./verify_all < db/conn_n09.g6`.
 
@@ -64,7 +89,8 @@ Example: `cd search/c177 && gcc -O2 -o verify_all verify_all.c && ./verify_all <
 
 Written proofs as the agents produced them: `proof_177.md` (Conjecture 177), `proof_A.md`,
 `proof_B.md` and `proof_C.md` (Conjecture 133), and `scout_report.md` (the conjecture screen
-and the counterexamples).
+and the counterexamples). `crystal/`: the reductions and the two theorists' reports on the
+crystal conjecture.
 
 ## Provenance
 

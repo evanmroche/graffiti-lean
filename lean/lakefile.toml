@@ -1,5 +1,5 @@
 name = "graffiti_lean"
-defaultTargets = ["WOWII177", "WOWII449", "WOWII133", "WOWIIDisproofs"]
+defaultTargets = ["WOWII177", "WOWII449", "WOWII133", "WOWIIDisproofs", "Crystal"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -32,3 +32,8 @@ globs = ["WOWII133.+"]
 [[lean_lib]]
 name = "WOWIIDisproofs"
 globs = ["WOWIIDisproofs.+"]
+
+# Partial results on the crystal uniqueness conjecture (Abrate–Barbero–Cerruti–Murru, arXiv 1601.03081)
+[[lean_lib]]
+name = "Crystal"
+globs = ["Crystal.+"]
