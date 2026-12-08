@@ -1,0 +1,211 @@
+<title>The Crystal Conjecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (~66ch) with full-width tables and code; mineral-cool ink on pale slate. */
+:root {
+  --bg: #f5f7f9;
+  --ink: #1b232d;
+  --muted: #5a6573;
+  --rule: #d5dbe2;
+  --accent: #0e6a74;
+  --tint: #e6eef0;
+  --code: #edf1f4;
+  --open: #8a5a00;
+  --open-bg: #fbf0d9;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161b; --ink: #e2e8ee; --muted: #9aa6b2; --rule: #2a333c; --accent: #64c5cf;
+    --tint: #16242a; --code: #19212a; --open: #f2c56b; --open-bg: #2c2412; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161b; --ink: #e2e8ee; --muted: #9aa6b2; --rule: #2a333c; --accent: #64c5cf;
+  --tint: #16242a; --code: #19212a; --open: #f2c56b; --open-bg: #2c2412; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--serif); font-size: 1.12rem; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+main { max-width: 44rem; margin: 0 auto; display: grid; gap: 1.1rem; }
+main > * { min-width: 0; }
+header { display: grid; gap: .6rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); }
+.kicker { font-family: var(--sans); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.08; margin: 0; font-weight: 600; text-wrap: balance; }
+.sub { font-size: 1.2rem; color: var(--muted); margin: 0; font-style: italic; }
+.status { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-family: var(--sans); font-size: .82rem; }
+.chip { padding: .2rem .6rem; border-radius: 999px; background: var(--tint); color: var(--accent); font-weight: 600; }
+.chip.open { background: var(--open-bg); color: var(--open); }
+h2 { font-size: 1.45rem; margin: 1.6rem 0 0; line-height: 1.25; text-wrap: balance; }
+h2 .num { font-family: var(--sans); font-size: .85rem; color: var(--accent); letter-spacing: .04em; margin-right: .5rem; }
+h3 { font-family: var(--sans); font-size: .95rem; font-weight: 600; margin: .8rem 0 0; letter-spacing: .01em; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+var, .m { font-style: italic; }
+.abstract { background: var(--tint); padding: 1rem 1.2rem; border-radius: 6px; display: grid; gap: .6rem; }
+.abstract strong { font-family: var(--sans); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.result { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; display: grid; gap: .45rem; }
+.result .label { font-family: var(--sans); font-weight: 600; font-size: .92rem; }
+.result .lean { font-family: var(--mono); font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+ul, ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .35rem; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: .86rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .38rem .6rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; }
+td:first-child, th:first-child { text-align: left; }
+caption { caption-side: bottom; text-align: left; padding-top: .5rem; color: var(--muted); font-size: .8rem; font-family: var(--sans); }
+pre { background: var(--code); padding: .9rem 1rem; border-radius: 6px; overflow-x: auto; font-family: var(--mono); font-size: .8rem; line-height: 1.5; margin: 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code); padding: .05rem .3rem; border-radius: 3px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.eq { text-align: center; font-size: 1.15rem; padding: .3rem 0; overflow-x: auto; }
+.note { font-family: var(--sans); font-size: .86rem; color: var(--muted); }
+.refs { font-size: .98rem; }
+footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-family: var(--sans); font-size: .82rem; color: var(--muted); display: grid; gap: .4rem; }
+</style>
+
+<main>
+<header>
+  <div class="kicker">Research note · 8 December 2026</div>
+  <h1>The Crystal Conjecture</h1>
+  <p class="sub">Partial results on the uniqueness of crystal components, with Lean proofs and a computer check to 10<sup>36</sup></p>
+  <div class="status">
+    <span class="chip open">Conjecture still open</span>
+    <span class="chip">3 results checked in Lean</span>
+    <span class="chip">No counterexample with n + 1 ≤ 10<sup>36</sup></span>
+  </div>
+</header>
+
+<section class="abstract">
+  <strong>Abstract</strong>
+  <p>An odd number <var>n</var> = <var>ab</var> with <var>a</var>, <var>b</var> &gt; 1 is a crystal when (<var>a</var>+1)(<var>b</var>+1) divides (<var>a</var>+<var>b</var>)². Abrate, Barbero, Cerruti and Murru conjectured in 2016 that the components {<var>a</var>, <var>b</var>} of a crystal are unique. The conjecture is part of Google DeepMind's FC100 benchmark of open problems. We did not settle it.</p>
+  <p>We prove, and check in Lean 4, three facts. First, every crystal satisfies (<var>a</var>+<var>b</var>) | (<var>ab</var>+1) and <var>n</var>+1 = <var>w</var>·<var>u</var>·(<var>u</var>+1). Second, the hypothesis that <var>n</var> is odd is redundant. Third, Theorem A: two crystal decompositions of one <var>n</var> coincide whenever the product of their parameters <var>w</var>·<var>w′</var> is a perfect square. A family-based search rules out counterexamples with <var>n</var> + 1 ≤ 10<sup>36</sup>. We also explain why the remaining case reduces to a family of Diophantine equations that seem to need Baker-type methods.</p>
+</section>
+
+<h2><span class="num">1</span>The conjecture</h2>
+<p>For positive integers <var>a</var>, <var>b</var> the authors define the biharmonic mean and call an odd <var>n</var> = <var>ab</var> with <var>a</var>, <var>b</var> &gt; 1 a <em>crystal</em> when <var>B</var>(<var>a</var>, <var>b</var>) = ((<var>a</var>+<var>b</var>)² + (<var>ab</var>+1)²) / (2(<var>a</var>+1)(<var>b</var>+1)) is an integer. Their Proposition 1 shows this is the same as</p>
+<p class="eq">(<var>a</var>+1)(<var>b</var>+1) | (<var>a</var>+<var>b</var>)².</p>
+<p>They conjecture that a crystal has only one such pair, and write that "the proof (or a counterexample) does not follow easily" [1]. The statement is formalized in google-deepmind/formal-conjectures as <code>Arxiv.«1601.03081».crystals_components_unique</code> [2] and belongs to its FC100OpenSet1 benchmark subset. When we started there was no published or online solution, and no claim marked pending.</p>
+
+<div class="tablewrap">
+<table>
+  <thead><tr><th>n</th><th>a</th><th>b</th><th>w</th><th>u</th><th>index i</th></tr></thead>
+  <tbody>
+    <tr><td>35</td><td>5</td><td>7</td><td>3</td><td>3</td><td>1</td></tr>
+    <tr><td>119</td><td>7</td><td>17</td><td>4</td><td>5</td><td>1</td></tr>
+    <tr><td>279</td><td>9</td><td>31</td><td>5</td><td>7</td><td>1</td></tr>
+    <tr><td>527</td><td>17</td><td>31</td><td>4</td><td>11</td><td>2</td></tr>
+    <tr><td>539</td><td>11</td><td>49</td><td>6</td><td>9</td><td>1</td></tr>
+    <tr><td>923</td><td>13</td><td>71</td><td>7</td><td>11</td><td>1</td></tr>
+    <tr><td>1455</td><td>15</td><td>97</td><td>8</td><td>13</td><td>1</td></tr>
+    <tr><td>1519</td><td>31</td><td>49</td><td>4</td><td>19</td><td>3</td></tr>
+    <tr><td>2159</td><td>17</td><td>127</td><td>9</td><td>15</td><td>1</td></tr>
+    <tr><td>2759</td><td>31</td><td>89</td><td>5</td><td>23</td><td>2</td></tr>
+    <tr><td>3059</td><td>19</td><td>161</td><td>10</td><td>17</td><td>1</td></tr>
+    <tr><td>3479</td><td>49</td><td>71</td><td>4</td><td>29</td><td>4</td></tr>
+  </tbody>
+  <caption>The twelve smallest crystals. Here w = (a+b)²/((a+1)(b+1)) and u = (ab+1)/(a+b); the index i places (a, b) in its family (Section 2).</caption>
+</table>
+</div>
+
+<h2><span class="num">2</span>Structure of a crystal</h2>
+<p>The starting point is a Vieta-jumping lemma. Put <var>x</var> = (<var>a</var>+1)/2 and <var>y</var> = (<var>b</var>+1)/2, so the crystal condition reads (<var>x</var>+<var>y</var>−1)² = <var>w</var>·<var>x</var>·<var>y</var> for an integer <var>w</var>.</p>
+
+<div class="result">
+  <div class="label">Lemma 1 (Vieta descent)</div>
+  <p>If <var>x</var>, <var>y</var> ≥ 1 and (<var>x</var>+<var>y</var>−1)² = <var>w</var>·<var>x</var>·<var>y</var>, then <var>w</var> divides <var>x</var>+<var>y</var>−1.</p>
+  <p class="note">Proof. Induct on <var>x</var>+<var>y</var> with <var>y</var> ≤ <var>x</var>. If <var>y</var> = 1 then <var>w</var> = <var>x</var>. Otherwise the second root <var>x′</var> = <var>wy</var> − 2<var>y</var> + 2 − <var>x</var> of the quadratic in <var>x</var> satisfies <var>x</var>·<var>x′</var> = (<var>y</var>−1)², so 0 &lt; <var>x′</var> &lt; <var>x</var>. The pair (<var>x′</var>, <var>y</var>) is again a solution, and <var>x</var>+<var>y</var>−1 = <var>wy</var> − (<var>x′</var>+<var>y</var>−1).</p>
+  <div class="lean">Lean: Crystal.vieta_dvd</div>
+</div>
+
+<div class="result">
+  <div class="label">Proposition 2 (crystal criterion)</div>
+  <p>For odd <var>a</var>, <var>b</var>: (<var>a</var>+1)(<var>b</var>+1) | (<var>a</var>+<var>b</var>)² if and only if <var>ab</var>+1 = <var>u</var>(<var>a</var>+<var>b</var>) and <var>a</var>+<var>b</var> = <var>w</var>(<var>u</var>+1) for some integers <var>u</var>, <var>w</var>. In that case <var>n</var>+1 = <var>w</var>·<var>u</var>·(<var>u</var>+1).</p>
+  <p class="note">Writing <var>x</var>+<var>y</var>−1 = <var>wk</var> from Lemma 1 gives <var>xy</var> = <var>wk</var>², hence <var>u</var> = 2<var>k</var>−1. The weaker condition (<var>a</var>+<var>b</var>) | (<var>ab</var>+1) alone does not give uniqueness: 2015 = 13·155 = 31·65 satisfies it twice.</p>
+  <div class="lean">Lean: Crystal.dvd_iff_exists, Crystal.succ_eq</div>
+</div>
+
+<div class="result">
+  <div class="label">Proposition 3 (oddness is automatic)</div>
+  <p>If <var>a</var>, <var>b</var> &gt; 1 and (<var>a</var>+1)(<var>b</var>+1) | (<var>a</var>+<var>b</var>)², then <var>a</var> and <var>b</var> are odd. So the requirement that <var>n</var> be odd can be dropped from the definition.</p>
+  <p class="note">Proof by a second Vieta descent, this time on (<var>a</var>, <var>b</var>) directly. The other root <var>b*</var> = <var>w</var>(<var>a</var>+1) − 2<var>a</var> − <var>b</var> satisfies 1 ≤ <var>b*</var> &lt; <var>a</var> unless <var>a</var> = 1. The chain ends at (1, 2<var>w</var>−1), and parity is preserved upward.</p>
+  <div class="lean">Lean: Crystal.odd_of_dvd, Crystal.isCrystalWithComponents_of_dvd</div>
+</div>
+
+<p>Reading the second descent upward shows that the crystals with a given <var>w</var> ≥ 3 are exactly the products <var>c<sub>i</sub></var>·<var>c</var><sub><var>i</var>+1</sub> (<var>i</var> ≥ 1) of consecutive terms of</p>
+<p class="eq"><var>c</var><sub>0</sub> = 1, <var>c</var><sub>1</sub> = 2<var>w</var> − 1, <var>c</var><sub><var>i</var>+1</sub> = (<var>w</var>−2)<var>c<sub>i</sub></var> − <var>c</var><sub><var>i</var>−1</sub> + <var>w</var>.</p>
+<p>The family index is the column <var>i</var> in the table. Within a family the products increase, so a counterexample needs two different families. Every crystal also satisfies <var>w</var> &lt; 4(<var>u</var>+1). The theorist agents' notes go further: <var>w</var> ≤ (<var>u</var>+3)/2, with equality exactly for the first member of each family.</p>
+
+<h2><span class="num">3</span>Theorem A</h2>
+<div class="result">
+  <div class="label">Theorem A</div>
+  <p>Let <var>n</var> = <var>ab</var> = <var>cd</var> be two crystal decompositions with parameters <var>w</var> and <var>w′</var>. If <var>w</var>·<var>w′</var> is a perfect square, then {<var>a</var>, <var>b</var>} = {<var>c</var>, <var>d</var>}.</p>
+  <div class="lean">Lean: Crystal.crystals_components_unique_of_isSquare (stated with formal-conjectures' IsCrystalWithComponents)</div>
+</div>
+<p>Proof. Every crystal satisfies the identity 4(<var>n</var>+1) + <var>w</var> = <var>w</var>(2<var>u</var>+1)². If <var>w</var> = <var>w′</var>, then <var>u</var> = <var>u′</var>, so <var>a</var>+<var>b</var> = <var>c</var>+<var>d</var>, and equal sums with equal products give equal pairs. Otherwise say <var>w</var> &gt; <var>w′</var>. Since <var>w</var>·<var>w′</var> is a square, <var>w</var> = κ<var>s</var>² and <var>w′</var> = κ<var>t</var>² with <var>s</var> &gt; <var>t</var> ≥ 1. Subtracting the two identities gives</p>
+<p class="eq"><var>A</var>² − <var>A′</var>² = <var>s</var>² − <var>t</var>², with <var>A</var> = <var>s</var>(2<var>u</var>+1) and <var>A′</var> = <var>t</var>(2<var>u′</var>+1).</p>
+<p>So <var>A</var> &gt; <var>A′</var>, hence <var>A</var>² − <var>A′</var>² ≥ 2<var>A′</var> + 1. That gives <var>s</var>² ≥ 4(<var>u′</var>+1), so <var>w</var> ≥ 4(<var>u′</var>+1). From <var>w</var><var>u</var>(<var>u</var>+1) = <var>w′</var><var>u′</var>(<var>u′</var>+1) we get <var>u</var> &lt; <var>u′</var>, and every crystal has <var>w</var> &lt; 4(<var>u</var>+1). These inequalities contradict each other. ∎</p>
+<p>The argument is due to theorist B. It uses only <var>n</var>+1 = <var>w′u′</var>(<var>u′</var>+1) for the second decomposition, not its full crystal structure. Corollaries: no two decompositions of one <var>n</var> have parameters in the same square class, and families with square <var>w</var> (4, 9, 16, …) never collide with one another.</p>
+
+<h2><span class="num">4</span>A computer check to 10<sup>36</sup></h2>
+<p>A collision needs two different families, and the first members (<var>i</var> = 1) are all distinct because their products increase with <var>w</var>. So it suffices to list every member with <var>i</var> ≥ 2 and <var>n</var>+1 ≤ <var>N</var>, look for repeats among them, and test each one for membership in the <var>i</var> = 1 family, where <var>n</var>+1 = 2<var>w</var>(<var>w</var>−1)(2<var>w</var>−3) is solved by an integer cube root.</p>
+<p>The <var>w</var> = 4 family grows only polynomially, with <var>n</var>+1 = 4<var>T</var>(<var>T</var>−1) for <var>T</var> = <var>k</var>(<var>k</var>+1). It has about 7·10<sup>8</sup> members below 10<sup>36</sup>, so it is never stored. Instead each stored member is tested for membership by two square roots, and the <var>w</var> = 4 members are streamed against the <var>i</var> = 1 family. With <var>N</var> = 10<sup>36</sup> the program stores 12,136,596 members and finds no repeat and no collision. It runs in 78 seconds in 128-bit integer arithmetic (<code>search/crystal/famcheck3.c</code>). An earlier independent search by our scout enumerated all 29,670,120 crystals below 10<sup>23</sup> and agreed.</p>
+
+<h2><span class="num">5</span>Why the remaining case is hard</h2>
+<p>Write <var>N<sub>i</sub></var>(<var>w</var>) = (<var>u</var>+1)/2 for the <var>i</var>-th member of family <var>w</var>; it is a polynomial of degree <var>i</var> in <var>w</var>. A collision is a solution of</p>
+<p class="eq"><var>w</var>·<var>N<sub>i</sub></var>(<var>w</var>)(2<var>N<sub>i</sub></var>(<var>w</var>)−1) = <var>W</var>·<var>N<sub>I</sub></var>(<var>W</var>)(2<var>N<sub>I</sub></var>(<var>W</var>)−1), with 1 ≤ <var>i</var> &lt; <var>I</var> and <var>w</var> &gt; <var>W</var> ≥ 4.</p>
+<p>The simplest case, (<var>i</var>, <var>I</var>) = (1, 2), is <var>w</var>(<var>w</var>−1)(2<var>w</var>−3) = <var>W</var>(<var>W</var>−1)(<var>W</var>−2)(2<var>W</var>²−6<var>W</var>+3). This is a plane curve with degrees 3 and 5 and a single place at infinity, of genus 4 if smooth. Theorist A shows several things:</p>
+<ul>
+  <li>No congruence argument can exclude any index pair, because <var>w</var> ≡ <var>W</var> ≡ 0 solves every equation modulo every <var>M</var>.</li>
+  <li>Index pairs with gcd(2<var>i</var>+1, 2<var>I</var>+1) &gt; 1 are open to Runge's method.</li>
+  <li>The pair (1, 4) has no solutions: a polynomial sandwich followed by a finite check of <var>W</var> ≤ 534.</li>
+</ul>
+<p>Theorist B rewrites the general case as the generalized Pell equation <var>w</var>(2<var>u</var>+1)² − <var>w′</var>(2<var>u′</var>+1)² = <var>w</var> − <var>w′</var>, with <var>u</var> and <var>u′</var> confined to sparse exponential sequences from two different quadratic fields. Excluding a common term is a problem about linear forms in logarithms, and <var>w</var>, <var>w′</var> range over infinitely many pairs. Both theorists conclude that a complete proof probably needs Baker or Chabauty methods, uniformly in the index pair. The Runge result and these reductions are written proofs by the agents (<code>notes/crystal/</code>) and are not checked in Lean.</p>
+
+<h2><span class="num">6</span>The Lean code</h2>
+<p>The library <code>Crystal</code> has four files and about 460 lines, for Lean 4.33.1 with Mathlib v4.33.1. It depends on formal-conjectures (pinned commit) for the original definitions.</p>
+<pre><code>-- Crystal/Bridge.lean
+theorem crystals_components_unique_of_isSquare (n a b c d : ℕ)
+    (hab : IsCrystalWithComponents n a b) (hcd : IsCrystalWithComponents n c d)
+    (hsq : IsSquare (wParam a b * wParam c d)) : ({a, b} : Finset ℕ) = {c, d}
+
+theorem isCrystalWithComponents_of_dvd {n a b : ℕ} (ha : 1 &lt; a) (hb : 1 &lt; b)
+    (hn : n = a * b) (h : (a + 1) * (b + 1) ∣ (a + b) ^ 2) : IsCrystalWithComponents n a b</code></pre>
+<ul>
+  <li><code>Basic.lean</code>: Lemma 1 and Proposition 2.</li>
+  <li><code>Parity.lean</code>: Proposition 3.</li>
+  <li><code>TheoremA.lean</code>: the parameters, the bound <var>w</var> &lt; 4(<var>u</var>+1), and Theorem A.</li>
+  <li><code>Bridge.lean</code>: everything restated with formal-conjectures' <code>IsCrystalWithComponents</code>, with <var>w</var> written as (<var>a</var>+<var>b</var>)²/((<var>a</var>+1)(<var>b</var>+1)).</li>
+</ul>
+<p>The repository builds from scratch with <code>lake build</code> and reports no errors or warnings. Every theorem depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>; there is no <code>sorry</code> and no <code>native_decide</code>. The code is on the <code>crystal-partial-results</code> branch of <a href="https://github.com/evanmroche/graffiti-lean/tree/crystal-partial-results">github.com/evanmroche/graffiti-lean</a>.</p>
+
+<h2><span class="num">7</span>How the work was done</h2>
+<p>A team of AI agents (Claude) did the work.</p>
+<ul>
+  <li><strong>Scout.</strong> It surveyed the open problems in formal-conjectures and on erdosproblems.com and proposed this conjecture.</li>
+  <li><strong>Lead.</strong> I reduced the problem to the (<var>u</var>, <var>w</var>) and (<var>x</var>, <var>y</var>) forms, ran the computer checks, and wrote the Lean code.</li>
+  <li><strong>Theorists.</strong> Two theorist agents attacked the reduced problem independently. One used divisibility and size arguments, the other the structure of the families. Neither found a full proof. Theorem A and the Runge result came out of their work.</li>
+</ul>
+<p>Every claim marked "Lean" above is machine-checked, and the rest is labelled as a written argument or a computation. Nothing here has been peer reviewed.</p>
+
+<h2><span class="num">8</span>References</h2>
+<ol class="refs">
+  <li>M. Abrate, S. Barbero, U. Cerruti, N. Murru, The biharmonic mean, <i>Mathematical Reports</i> 18(68), no. 4 (2016), 483–495. <a href="https://arxiv.org/abs/1601.03081">arXiv:1601.03081</a>.</li>
+  <li>Google DeepMind, formal-conjectures, <code>FormalConjectures/Arxiv/1601.03081/UniqueCrystalComponents.lean</code> and the FC100 subsets. <a href="https://github.com/google-deepmind/formal-conjectures">github.com/google-deepmind/formal-conjectures</a>.</li>
+  <li>Code, notes and search programs for this note: <a href="https://github.com/evanmroche/graffiti-lean/tree/crystal-partial-results">github.com/evanmroche/graffiti-lean</a> (branch <code>crystal-partial-results</code>).</li>
+</ol>
+
+<footer>
+  <span>The conjecture remains open. This note reports partial results only.</span>
+</footer>
+</main>

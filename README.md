@@ -15,7 +15,7 @@ size of a largest induced bipartite subgraph), α the independence number and σ
 smallest degree. DeLaViña and Waller, *Electron. J. Combin.* 15 (2008) #R33, proved a weaker
 inequality and wrote that Conjecture 177 "remains open".
 
-`paper/graffiti-lean-paper.html` explains the proofs, the methods and the code.
+`paper/graffiti-lean-paper.html` explains the proofs, the methods and the code; `paper/crystal-partial-results.html` is the note on the crystal conjecture.
 
 ## Partial results on the crystal uniqueness conjecture (still open)
 
