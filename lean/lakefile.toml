@@ -1,0 +1,34 @@
+name = "graffiti_lean"
+defaultTargets = ["WOWII177", "WOWII449", "WOWII133", "WOWIIDisproofs"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# The Graffiti invariants (leaf number, bipartite number, second smallest degree, ...)
+# come from google-deepmind/formal-conjectures, pinned to the commit we built against.
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "599cfdfc8758de33186b134b3da34563305b7e9c"
+
+# Graffiti.pc Conjecture 177: L(G) + b(G) >= 2 alpha(G) + sigma(G)
+[[lean_lib]]
+name = "WOWII177"
+globs = ["WOWII177.+"]
+
+# Graffiti.pc Conjecture 449
+[[lean_lib]]
+name = "WOWII449"
+globs = ["WOWII449.+"]
+
+# Graffiti.pc Conjecture 133, sparse case
+[[lean_lib]]
+name = "WOWII133"
+globs = ["WOWII133.+"]
+
+# Lean-checked counterexamples to Graffiti.pc 401b, 402, 425d and 444
+[[lean_lib]]
+name = "WOWIIDisproofs"
+globs = ["WOWIIDisproofs.+"]
