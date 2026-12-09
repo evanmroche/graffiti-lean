@@ -1,0 +1,14 @@
+PROOF FOUND after 72 steps
+E3: (u*X0) = h   [axiom ax1]
+E4: (X0*u) = h   [axiom ax2]
+E5: ((X0*X1)*(X1*(X2*X0))) = X1   [axiom ax0]
+E6: (h*h) = u   [cp E5 E3 E4]
+E7: (h*(X0*h)) = X0   [cp E5 E3 E4]
+E9: ((h*X0)*h) = X0   [cp E5 E6 E4]
+E10: ((h*X0)*(X0*X1)) = X0   [cp E5 E9]
+E14: (X0*(h*(X1*(h*X0)))) = h   [cp E5 E9]
+E16: (((X0*X1)*X2)*(X2*X0)) = X2   [cp E5 E10]
+E29: ((((h*(X0*(h*X1)))*X2)*X1)*h) = X1   [cp E16 E14]
+E33: (((h*(X1*(h*X0)))*X2)*X0) = (h*X0)   [cp E7 E29]
+E74: (((h*(X0*X1))*X2)*(X1*h)) = X1   [cp E33 E7 E7]
+GOAL uses: E74

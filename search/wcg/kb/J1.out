@@ -1,0 +1,9 @@
+PROOF FOUND after 95 steps
+E8: (u*X0) = h   [axiom ax1]
+E9: (X0*u) = h   [axiom ax2]
+E10: ((X0*X1)*(X1*(X2*X0))) = X1   [axiom ax0]
+E11: (h*h) = u   [cp E10 E8 E9]
+E14: ((h*X0)*h) = X0   [cp E10 E11 E9]
+E29: ((h*(X0*X1))*((X0*h)*X2)) = (X0*X1)   [axiom ax3]
+E102: ((h*((h*X0)*X1))*(X0*X2)) = ((h*X0)*X1)   [cp E29 E14]
+GOAL uses: E102

@@ -1,6 +1,7 @@
 # Finite weak central groupoids: partial results
 
-Status: **open**. These notes record what I proved and what I checked by computer while working on
+Status: **open** in general; proved when the minimum degree is 1 (Theorem 9). These notes record what
+I proved and what I checked by computer while working on
 the question below. They do not settle it.
 
 ## The question
@@ -81,6 +82,57 @@ is either central or has a homomorphism onto T, and said he expected the answer 
 homomorphism onto T, checked exhaustively in `search/wcg/twist.py`. So structure theory for finite
 models cannot go through homomorphisms onto T.
 
+**Lemma 8 (intersection of fibres).** For a, a′ ∈ I(v) and any y with y·v = a,
+L_a⁻¹(v) ∩ L_{a′}⁻¹(v) = v·(L_{a′}⁻¹(v)·y).
+*Proof.*
+- (⊆) If ab = a′b = v, the rotation identity gives v(by) = b, with b ∈ L_{a′}⁻¹(v).
+- (⊇) Let a′x₀ = v and b = v(x₀y). Then ab = (yv)(v(x₀y)) = v by E1485.
+- With t = x₀y, E2162 gives a′ = (ta′)v and then v = ((ta′)v)(vt) = a′b. ∎
+
+## The case of minimum degree 1
+
+**Theorem 9.** If a finite weak central groupoid M has an element u with |uM| = 1, then |M| is a
+power of 2.
+
+Write h for the unique element of uM.
+- By Theorem 4, |Mu| = 1 as well, and u·x = x·u = h for all x.
+- Put σ(x) = x·h and a ∨ b = (h·a)·(b·h).
+
+*Step 1 (equational lemmas).* From E1485, u·x = h and x·u = h alone, the following identities
+follow. They were found with the completion prover `search/wcg/kb/kb.cpp`; the derivations are in
+`search/wcg/kb/*.out`.
+- hh = u, h(xh) = x and (hx)h = x, so σ is a bijection with inverse x ↦ hx.
+- KS: (h(xy))((xh)z) = xy.
+- T1: h(h(xy)) = (h(hx))(h(hy)), so σ² is an automorphism.
+- T4: (h(x((xy)z)))y = xy.
+- T6: (xy)(((xh)h)h) = (xh)h.
+- J1: (a ∨ t) ∨ a = a ∨ t.
+- J2: a ∨ (c ∨ a) = c ∨ a.
+
+*Step 2 (the graph is σ²-symmetric).* T6 says x → w implies w → σ²x, so O(x) ⊆ I(σ²x).
+- The edge y → σy is tight: y·w = σy for every w ∈ O(σy).
+- So d(y)·d(σy) = N, hence d(σ²x) = d(x).
+- By Theorem 4 both sets have d(x) elements, so O(x) = I(σ²x).
+
+*Step 3 (twisted commutativity: x·σ²y = y·σ²x).* Put m = x·σ²y and m′ = y·σ²x.
+- m′ ∈ I(σ²x) = O(x), so m′ = xs for some s.
+- T6 gives m′·σ³y = σ²y, and then T4 gives (hm)s = m′.
+- J1 now yields (hm′)(mh) = m′, and symmetrically (hm)(m′h) = m.
+- J2 with (m, m′) turns the first equation into m = m′.
+
+Since σ² is a bijection, Step 3 says exactly that ∨ is commutative.
+
+*Step 4.* Given Step 3, the prover derives associativity of ∨ (`kb/ASSOC.out`). Together with
+idempotence (a ∨ a = a, from E1485 with y = h, z = u), ∨ is a semilattice with bottom u and top h.
+
+*Step 5 (counting).* y ↦ c ∨ y is L_{hc}∘σ. By Theorem 4 its fibres over its image ↑c all have the
+same size. A finite join-semilattice with bottom in which every translation has equal fibres has
+2^a elements. To see this, take an atom a. Then ↓a = {u, a}, so |↑a| = |M|/2, and ↑a inherits the
+property. ∎
+
+The theorem is sharp: the twisted 32-element model has minimum degree 1 and no homomorphism
+onto T.
+
 ## Computer checks
 
 The models checked are the following.
@@ -100,6 +152,12 @@ In every one of them, with k = min d and D = max d, the following hold:
 | the rows {L_a⁻¹(v) : a ∈ I(v)} are closed under intersection, so every vertex has a tight out-edge and a tight in-edge | yes |
 | x is determined by (O(x), I(x)) | yes |
 | M has a homomorphism onto T | yes, except the twisted 32-element model |
+| each vertex has exactly k tight out-neighbours (d(x)d(y) = N); the tight 2-step images partition M into blocks of size k² | yes (`tight2.py`) |
+| these blocks form a congruence whose quotient has minimum degree 1 | yes (`tquot.py`) |
+| for k = 1: O(x) ∩ I(y) = O(h·(xy)) | yes (`m1.py`) |
+
+The last two rows reduce the conjecture to Theorem 9: if the tight blocks always form such a
+congruence, then N = k²·|M/∼| = k²·2^a.
 
 Together these say N = 2^a·k², which is n² or 2n². The missing step is a proof that the "levels"
 d(x)/k always form a Boolean pattern. In the twisted model they do so without any homomorphism
