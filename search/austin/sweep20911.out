@@ -1,0 +1,8 @@
+N=11 types=42 SAT=0 TIMEOUT=0 time=6s
+N=12 types=56 SAT=0 TIMEOUT=0 time=11s
+N=13 types=77 SAT=0 TIMEOUT=0 time=20s
+N=14 types=101 SAT=0 TIMEOUT=0 time=33s
+N=15 types=135 SAT=0 TIMEOUT=0 time=63s
+N=16 types=176 SAT=0 TIMEOUT=0 time=104s
+N=17 types=231 SAT=0 TIMEOUT=0 time=193s
+N=18 types=297 SAT=0 TIMEOUT=0 time=844s

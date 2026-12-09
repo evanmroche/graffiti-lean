@@ -1,0 +1,9 @@
+axiom X \ (X * Y) = Y
+axiom X * (X \ Y) = Y
+axiom (Y * X) / X = Y
+axiom (Y / X) * X = Y
+axiom X * X = e
+axiom X * e = X
+axiom ((Z * X) * X) * Z = e \ X
+prec a e
+goal a = e
