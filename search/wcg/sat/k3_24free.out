@@ -1,0 +1,3 @@
+N=24 k=3 |K|=7 |H|=8 free-table: UNSAT 178.5 s
+N=24 k=3 |K|=6 |H|=8 free-table: UNSAT 190.5 s
+N=24 k=3 |K|=5 |H|=8 free-table: UNSAT 228.9 s

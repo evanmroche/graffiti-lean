@@ -90,10 +90,11 @@ if NK:
         elif x<NK+NH: cl.append([v('d',x,D_)])
         else:
             cl.append([-v('d',x,k)]); cl.append([-v('d',x,D_)])
-    tab=list(map(int,KTAB.split(',')))
-    for a in range(NK):
-        for b in range(NK):
-            cl.append([v('m',a,b,NK+tab[a*NK+b])])
+    if KTAB:
+        tab=list(map(int,KTAB.split(',')))
+        for a in range(NK):
+            for b in range(NK):
+                cl.append([v('m',a,b,NK+tab[a*NK+b])])
 else:
     cl.append([v('d',0,k)])
 # symmetry breaking: the fibres of L_0 are the contiguous blocks of size D (0 lies in block 0)

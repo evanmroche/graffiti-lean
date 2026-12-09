@@ -1,0 +1,36 @@
+N=24 |K|=2 tab=0,1,2,3 : N 24 k 2 degs [2, 3, 4, 6, 8, 12] vars 83352 clauses 1465270 UNSAT 7.9 s 
+N=24 |K|=3 tab=0,0,1,2,2,3,0,0,1 : N 24 k 2 degs [2, 3, 4, 6, 8, 12] vars 83352 clauses 1465274 UNSAT 4.2 s 
+N=24 |K|=3 tab=0,0,1,2,2,3,0,0,3 : N 24 k 2 degs [2, 3, 4, 6, 8, 12] vars 83352 clauses 1465274 UNSAT 2.6 s 
+N=24 |K|=3 tab=0,0,1,2,3,2,2,3,2 : N 24 k 2 degs [2, 3, 4, 6, 8, 12] vars 83352 clauses 1465274 UNSAT 4.4 s 
+N=26 |K|=2 tab=0,1,2,3 : N 26 k 2 degs [2, 13] vars 59098 clauses 1728400 UNSAT 0.0 s 
+N=26 |K|=3 tab=0,0,1,2,2,3,0,0,1 : N 26 k 2 degs [2, 13] vars 59098 clauses 1728404 UNSAT 0.0 s 
+N=26 |K|=3 tab=0,0,1,2,2,3,0,0,3 : N 26 k 2 degs [2, 13] vars 59098 clauses 1728404 UNSAT 0.0 s 
+N=26 |K|=3 tab=0,0,1,2,3,2,2,3,2 : N 26 k 2 degs [2, 13] vars 59098 clauses 1728404 UNSAT 0.0 s 
+N=28 |K|=2 tab=0,1,2,3 : N 28 k 2 degs [2, 4, 7, 14] vars 100548 clauses 2462738 UNSAT 19.5 s 
+N=28 |K|=3 tab=0,0,1,2,2,3,0,0,1 : N 28 k 2 degs [2, 4, 7, 14] vars 100548 clauses 2462742 UNSAT 2.1 s 
+N=28 |K|=3 tab=0,0,1,2,2,3,0,0,3 : N 28 k 2 degs [2, 4, 7, 14] vars 100548 clauses 2462742 UNSAT 1.9 s 
+N=28 |K|=3 tab=0,0,1,2,3,2,2,3,2 : N 28 k 2 degs [2, 4, 7, 14] vars 100548 clauses 2462742 UNSAT 3.7 s 
+N=30 |K|=2 tab=0,1,2,3 : N 30 k 2 degs [2, 3, 5, 6, 10, 15] vars 155670 clauses 3406948 UNSAT 35.9 s 
+N=30 |K|=3 tab=0,0,1,2,2,3,0,0,1 : N 30 k 2 degs [2, 3, 5, 6, 10, 15] vars 155670 clauses 3406952 UNSAT 12.0 s 
+N=30 |K|=3 tab=0,0,1,2,2,3,0,0,3 : N 30 k 2 degs [2, 3, 5, 6, 10, 15] vars 155670 clauses 3406952 UNSAT 12.6 s 
+N=30 |K|=3 tab=0,0,1,2,3,2,2,3,2 : N 30 k 2 degs [2, 3, 5, 6, 10, 15] vars 155670 clauses 3406952 UNSAT 12.6 s 
+N=32 |K|=2 tab=0,1,2,3 : N 32 k 2 degs [2, 4, 8, 16] vars 147040 clauses 4126686 UNSAT 27.8 s 
+N=32 |K|=3 tab=0,0,1,2,2,3,0,0,1 : N 32 k 2 degs [2, 4, 8, 16] vars 147040 clauses 4126690 UNSAT 2.9 s 
+N=32 |K|=3 tab=0,0,1,2,2,3,0,0,3 : N 32 k 2 degs [2, 4, 8, 16] vars 147040 clauses 4126690 UNSAT 5.6 s 
+N=32 |K|=3 tab=0,0,1,2,3,2,2,3,2 : N 32 k 2 degs [2, 4, 8, 16] vars 147040 clauses 4126690 UNSAT 6.9 s 
+N=34 |K|=2 tab=0,1,2,3 : N 34 k 2 degs [2, 17] vars 128962 clauses 4958184 UNSAT 0.0 s 
+N=34 |K|=3 tab=0,0,1,2,2,3,0,0,1 : N 34 k 2 degs [2, 17] vars 128962 clauses 4958188 UNSAT 0.0 s 
+N=34 |K|=3 tab=0,0,1,2,2,3,0,0,3 : N 34 k 2 degs [2, 17] vars 128962 clauses 4958188 UNSAT 0.0 s 
+N=34 |K|=3 tab=0,0,1,2,3,2,2,3,2 : N 34 k 2 degs [2, 17] vars 128962 clauses 4958188 UNSAT 0.0 s 
+N=36 |K|=2 tab=0,1,2,3 : N 36 k 2 degs [2, 3, 4, 6, 9, 12, 18] vars 287640 clauses 7005454 UNSAT 67.4 s 
+N=36 |K|=3 tab=0,0,1,2,2,3,0,0,1 : N 36 k 2 degs [2, 3, 4, 6, 9, 12, 18] vars 287640 clauses 7005458 UNSAT 32.5 s 
+N=36 |K|=3 tab=0,0,1,2,2,3,0,0,3 : N 36 k 2 degs [2, 3, 4, 6, 9, 12, 18] vars 287640 clauses 7005458 UNSAT 25.4 s 
+N=36 |K|=3 tab=0,0,1,2,3,2,2,3,2 : N 36 k 2 degs [2, 3, 4, 6, 9, 12, 18] vars 287640 clauses 7005458 UNSAT 26.6 s 
+N=38 |K|=2 tab=0,1,2,3 : N 38 k 2 degs [2, 19] vars 178486 clauses 7686676 UNSAT 0.0 s 
+N=38 |K|=3 tab=0,0,1,2,2,3,0,0,1 : N 38 k 2 degs [2, 19] vars 178486 clauses 7686680 UNSAT 0.0 s 
+N=38 |K|=3 tab=0,0,1,2,2,3,0,0,3 : N 38 k 2 degs [2, 19] vars 178486 clauses 7686680 UNSAT 0.0 s 
+N=38 |K|=3 tab=0,0,1,2,3,2,2,3,2 : N 38 k 2 degs [2, 19] vars 178486 clauses 7686680 UNSAT 0.0 s 
+N=40 |K|=2 tab=0,1,2,3 : N 40 k 2 degs [2, 4, 5, 8, 10, 20] vars 347560 clauses 10254598 UNSAT 101.4 s 
+N=40 |K|=3 tab=0,0,1,2,2,3,0,0,1 : N 40 k 2 degs [2, 4, 5, 8, 10, 20] vars 347560 clauses 10254602 UNSAT 44.1 s 
+N=40 |K|=3 tab=0,0,1,2,2,3,0,0,3 : N 40 k 2 degs [2, 4, 5, 8, 10, 20] vars 347560 clauses 10254602 UNSAT 67.8 s 
+N=40 |K|=3 tab=0,0,1,2,3,2,2,3,2 : N 40 k 2 degs [2, 4, 5, 8, 10, 20] vars 347560 clauses 10254602 UNSAT 69.1 s 
