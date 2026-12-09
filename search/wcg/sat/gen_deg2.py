@@ -1,0 +1,83 @@
+# General search for a weak central groupoid of order N with minimum degree k (no quotient
+# assumed). Per-element degree variables over the divisors of N in [k, N/k], with the proven
+# constraints: in-degree = out-degree, d(x)d(y) >= N on every edge, every 2-path whose first or
+# second edge is tight (d d' = N) is good, at least one element of degree k.
+import sys, time
+from pysat.solvers import Cadical153
+from pysat.card import CardEnc, EncType
+N=int(sys.argv[1]); k=int(sys.argv[2]); D=N//k
+degs=[d for d in range(k,D+1) if N%d==0]
+vid={}
+def v(*a):
+    if a not in vid: vid[a]=len(vid)+1
+    return vid[a]
+cl=[]
+R=range(N)
+for a in R:
+    for b in R:
+        lits=[v('m',a,b,r) for r in R]; cl.append(lits); cl+=CardEnc.atmost(lits,1,encoding=EncType.pairwise).clauses
+for x in R:
+    for z in R:
+        for y in R:
+            for q in R:
+                for r in R: cl.append([-v('m',z,y,q),-v('m',x,q,r),v('A',x,z,y,r)])
+for x in R:
+    for y in R:
+        for p in R:
+            for z in R:
+                for r in R: cl.append([-v('m',y,x,p),-v('A',x,z,y,r),v('m',p,r,x)])
+for x in R:
+    for y in R:
+        e=v('e',x,y); s1=[v('m',x,t,y) for t in R]; s2=[v('m',s,y,x) for s in R]
+        cl.append([-e]+s1); cl.append([-e]+s2)
+        for l in s1+s2: cl.append([-l,e])
+for x in R:
+    for d in degs: v('d',x,d)
+top=len(vid)
+for x in R:
+    dl=[v('d',x,d) for d in degs]; cl.append(dl); cl+=CardEnc.atmost(dl,1,encoding=EncType.pairwise).clauses
+    for d in degs:
+        sel=v('d',x,d)
+        for lits in ([v('e',x,y) for y in R],[v('e',y,x) for y in R]):
+            enc=CardEnc.equals(lits=lits,bound=d,top_id=top,encoding=EncType.seqcounter); top=max(top,enc.nv)
+            cl+=[c+[-sel] for c in enc.clauses]
+for x in R:
+    for y in R:
+        for d1 in degs:
+            for d2 in degs:
+                if d1*d2<N: cl.append([-v('e',x,y),-v('d',x,d1),-v('d',y,d2)])
+for a in R:
+    for b in R:
+        for z in R:
+            for d1 in degs:
+                d2=N//d1
+                if d2 not in degs: continue
+                # tight first edge a->b, or tight second edge b->z
+                cl.append([-v('e',a,b),-v('e',b,z),-v('d',a,d1),-v('d',b,d2),v('m',a,z,b)])
+                cl.append([-v('e',a,b),-v('e',b,z),-v('d',b,d1),-v('d',z,d2),v('m',a,z,b)])
+# midpoint minimality: if a*z = g and a->v->z with v != g then d(v) > d(g)
+for a in R:
+    for z in R:
+        for g in R:
+            for vv in R:
+                if vv==g: continue
+                for dv in degs:
+                    for dg in degs:
+                        if dv<=dg: cl.append([-v('m',a,z,g),-v('e',a,vv),-v('e',vv,z),-v('d',vv,dv),-v('d',g,dg)])
+cl.append([v('d',0,k)])
+# symmetry breaking: the fibres of L_0 are the contiguous blocks of size D (0 lies in block 0)
+blocks=[list(range(j*D,(j+1)*D)) for j in range(k)]
+for Bj in blocks:
+    for x in Bj[1:]:
+        for r in R: cl.append([-v('m',0,Bj[0],r),v('m',0,x,r)])
+for j in range(k):
+    for jj in range(j+1,k):
+        for r in R: cl.append([-v('m',0,blocks[j][0],r),-v('m',0,blocks[jj][0],r)])
+print('N',N,'k',k,'degs',degs,'vars',top,'clauses',len(cl),flush=True)
+s=Cadical153(bootstrap_with=cl); t=time.time(); res=s.solve()
+print('SAT' if res else 'UNSAT',round(time.time()-t,1),'s',flush=True)
+if res:
+    mod=set(l for l in s.get_model() if l>0)
+    M=[[next(r for r in R if v('m',a,b,r) in mod) for b in R] for a in R]
+    print('verified',all(M[M[y][x]][M[x][M[z][y]]]==x for x in R for y in R for z in R))
+    print(' '.join(str(M[a][b]) for a in R for b in R))

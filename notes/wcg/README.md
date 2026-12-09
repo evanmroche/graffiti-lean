@@ -280,6 +280,21 @@ between the results above and the full conjecture.
     (order 24).
   - No weak central groupoid of order 10 exists (general search, no quotient assumed; also by
     hand from the β identities).
+- *Counting lemmas (proved).* For every x ∈ M:
+  - K·x = I(x) ∩ H, and u ↦ ux has fibres T⁻(w). Hence Σ_{w∈I(x)∩H} γ_w = |K|.
+  - Dually, x·K = O(x) ∩ H and Σ_{w∈O(x)∩H} β_w = |K|.
+  - Further, |H| ≤ k|K| (every β_w ≥ 1 and Σβ = k|K|), |H| ≤ |K|² (H = K·K), and
+    |K|k² ≤ |H|².
+- *Base case, structure.* Suppose Cg(K×K) has exactly two classes U ⊇ K and V ⊇ H.
+  - V-degrees are even, and tight edges alternate between U and V.
+  - So every degree in U is N/δ for some degree δ in V.
+  - Together with Σ_U d = ½ Σ_V d and the lemmas above, this leaves only finitely many degree
+    patterns for each N (`sat/basepats2.py`).
+  - For N = 20 and N = 28 no pattern survives, so the base case is impossible by counting alone.
+    At N = 20 the identity forces |H| = 10 − |K|, which contradicts |H| ≤ min(2|K|, |K|²)
+    unless |K| = 4 = k², and that forces U = K.
+  - For N = 24 the surviving patterns are being checked by SAT with all proved constraints
+    (`sat/homT_abl.py`). So far every pattern has no model.
 
 ## Lean
 
