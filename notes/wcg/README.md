@@ -479,6 +479,22 @@ Then no element of M has degree 3.
   σ : {w₁, w₂} → {v₁, v₂}.
 - If both vᵢ coincide with wⱼ's, then (x, x) has two minimum-degree midpoints, a contradiction.
 
+- *Refinement (proved).* R_x⁻¹(A) ⊆ R_a⁻¹(A) and L_x⁻¹(A) ⊆ L_a⁻¹(A), and likewise for the other
+  H-values. So y·x ∈ H implies y·x = y·a, and x·y ∈ H implies x·y = a·y. The remaining fibres
+  are the tight sets I(wᵢ) and O(vⱼ).
+- *The sets Y and Z (proved in the disjoint case).* Put Y = {y : yx ∈ H} and
+  Z = {z : xz ∈ H}, each of size N/2.
+  - If {v₁, v₂} ∩ {w₁, w₂} = ∅, there are no edges from Z to Y: by Lemma 2, x·I(y) = T(x) for
+    y ∈ Y.
+  - a, b and x lie in Y ∩ Z, and H lies outside Y ∪ Z.
+- *Observed in every model.* For clones of degree 2k:
+  - Y and Z are unions of Cg(K×K)-classes, and Y = Z except in the twisted model;
+  - z ↦ [z ∈ Z] is a homomorphism onto T, except in the twisted model;
+  - xx is the unique common tight neighbour (case (b)). Only the twisted model has xx ∈ H.
+  In the base case, "Z is a union of classes" would give Z = U, hence O(v₁) ⊆ V. That is
+  impossible, since every element of V has out-neighbours in U. But that statement is
+  equivalent to "no clone lies in U", so it is not an independent route.
+
 Clones do occur in genuine models (C4 × T × T has twelve, of degrees 4 and 8). So excluding them
 must use |K| = 2; SAT does so at orders 16, 24 and 32.
 
