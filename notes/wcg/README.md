@@ -464,6 +464,29 @@ Then no element of M has degree 3.
   - BA=CE, ε=0: L_v⁻¹(B) = B·I(x) ∋ x forces vx = B ≠ v.
   - BA=CE, ε=1: B·I(x) = {BB, b, x} has 3 elements, but L_E⁻¹(B) has 2. ∎
 
+**Degree-3 Lemma for |K| = 3 (proved, short).** Let k = 2 and |K| = 3, with K = {a, b, c}. The
+K×K table is one of the three in `sat/kt_3_4.txt`, with H = {h₀, h₁, h₂, h₃}. Then no element has
+degree 3.
+
+*Shape.* As in Step 1 above, |x·K| = |K·x| = 2, and O(x) = x·K ∪ {v}, I(x) = K·x ∪ {v′}. The
+2×2 block (K·x) × (x·K) of I(x) × O(x) has exactly one x-cell in each row and each column. A
+cell (p, r) is an x-cell exactly when T(p) ∩ T⁻(r) = ∅. So the two rows must have different
+"T-patterns", and so must the two columns.
+
+*The three tables.*
+- **Table 1** (rows 001/223/001): L_a = L_c and R_a = R_b. Only rows with T = {c} (h₁, h₃) and
+  columns with T⁻ = {b} (h₂, h₃) can carry x-cells. That forces K·x = {h₁, h₃} and
+  x·K = {h₂, h₃}. But then T(p) ∩ T⁻(r) = ∅ for all four cells, so no K-cell exists.
+- **Table 2** (001/223/003): R_a = R_b, and Σ_{w∈K·x} γ_w = 3 forces K·x = {h₀, h₂} or
+  {h₁, h₃}. In both cases the two rows have the same T-set ({a, b} or {c}). So each column is
+  all x-cells or all K-cells.
+- **Table 3** (001/232/232): L_b = L_c, and Σ_{w∈x·K} β_w = 3 forces x·K = {h₀, h₁} or
+  {h₂, h₃}. In both cases the two columns have the same T⁻-set ({a} or {b, c}).
+∎
+
+So for k = 2 and |K| < 4 no element has degree 3. In the |K| = 3 base case, the minimal degree
+in U ∖ K is therefore 4 (with |x·K| ∈ {2, 3}) or 5.
+
 **Corollary (degree-4 elements are clones; proved).** In the same setting, let d(x) = 4.
 - Degree 3 does not occur, so every label in I(x) × O(x) other than x has degree 2, i.e. lies
   in K.
