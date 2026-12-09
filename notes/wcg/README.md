@@ -367,6 +367,63 @@ between the results above and the full conjecture.
       y ∈ K ∪ H (`sat/gen_deg6.py`, FILT = "y<6") still gives UNSAT (20 s). With y ∈ K alone the
       solver times out after 25 minutes.
 
+## Reformulations of the missing step, and the chain lemma
+
+Write P(x) for "x → xw is tight for every w ∈ H" (property (TR) at x), and P*(x) for the dual
+"wx → x is tight for every w ∈ H". The conjecture follows from P(x) for all x (product formula).
+
+- *P(x) ⟺ |T(x)| = k.* For u ∈ K, the k-set x·I(u) contains T(x) (K-row lemma). If t ∈ T(x)
+  then x·(tu) = t, because L_x⁻¹(t) = O(t). Hence t ↦ tu is injective on T(x), with image inside
+  I(u). Consequently P(x) holds iff T(x) is a transversal of the partition
+  {I(w′) : w′ ∈ I(u)} of M for every u ∈ K, iff |T(x)| = k.
+- *TL (the H-rows of Γ_x agree).* Let Γ_x = {(p, r) : pr = x} ⊆ I(x) × O(x). Its row at p = ux
+  (u ∈ K) is x·I(u) (Lemma 2). TL(x) means x·I(u) = x·I(u′) for all u, u′ ∈ K. The following are
+  equivalent:
+  - TL(x);
+  - (ux)(xw) = x for all u ∈ K and w ∈ H;
+  - x·((xw)u) = xw for all u ∈ K and w ∈ H, by the rotation identity;
+  - w″ ↦ (xw″)·u is injective on I(u′) for all u, u′ ∈ K. That is, x·I(u′) is a transversal
+    of {I(w′) : w′ ∈ I(u)}, because |x·I(u) ∩ x·I(u′)| = |(x·I(u′))·u| by Lemma 8.
+  P(x) implies TL(x).
+- *HP (observed, not proved).* For all p, w ∈ H, R_w maps O(p) bijectively onto I(w). The
+  pentagon bijections are the special case p ∈ O(u), w ∈ I(u) with the same u ∈ K. HP holds in
+  every model checked, including the twisted ones. By the dual of the TL analysis, HP is
+  equivalent to the dual statement "O(u)·s = O(u′)·s for all s and u, u′ ∈ K".
+- **Chain lemma (proved).** Suppose P(y) holds for every y with d(y) < d(x), and TL fails at x,
+  say p = ux and s = xw with p·s ≠ x.
+  1. Put x′ = p·s. It is the good midpoint of p → x → s, so d(x′) < d(x) (Lemma 10), and
+     ux′ = p.
+  2. P(x′) gives T(x′) = x′·I(u) = L_p⁻¹(x′) ∋ s. So x′ → s is tight and d(s) = N/d(x′).
+  3. x′w ∈ T(x′) has degree d(s), and s is a midpoint of x′ → s → w. So x′w = s = xw.
+  4. Hence R_w is not injective on O(p): **HP together with P below degree d(x) implies TL at x.**
+  5. Dually, the same configuration forces a failure of dual-TL at s. If P* holds below d(s),
+     it yields s′ = x·(su) ∈ T(x) with t·s′ = t·s = x for t = u′x, u′ ∈ T(w).
+  The chain does not close by itself: the configuration it produces is consistent with TL
+  failing at x.
+
+## Faster SAT encoding and order-independence experiments
+
+- `sat/gen_deg8.py` encodes E1485 with O(N⁴) clauses instead of O(N⁵). An auxiliary variable
+  B(x, y, s) is forced true when q → y and xq = s, and B(x, y, s) ∧ yx = p forces ps = x. This
+  is equisatisfiable. Order 20, |K| = 2 now takes 3.7 s (0.7 M clauses) instead of 55 s (8 M).
+  Order 32 needs about 4 M clauses.
+- *Ablation.* At order 20 the |K| = 2 configuration stays UNSAT (10.6 s) with midpoint
+  minimality, the tight-path rules and Cor. 5 all switched off. Only E1485, uniform fibres
+  (Theorem 4), the degree range, and the K/H configuration are needed. The contradiction is
+  therefore algebra plus counting.
+- *First-order relaxation.* Stated as universal first-order axioms with Skolem functions, the
+  |K| = 2 configuration has an 8-element model if "only a and b have degree 2" is omitted. With
+  that axiom, and with the homomorphism onto T added, z3 returns unknown. This fits the
+  completion property of the ETP blueprint (Prop. 12.5): infinite models are very flexible, so a
+  proof must use finiteness.
+- *Counting alone, |K| = 2 base case.* With U′ = U ∖ K, the painter analysis of a
+  minimal-degree x ∈ U′ shows the following. Every cell of I(x) × O(x) is labelled x or an
+  element of K, and T(x) = O(x) ∖ H, so d(x) ∈ {3, 4}. With tight alternation, parity and the
+  edge identity this kills orders 16, 20, 28, 44, 52, …, but not all orders (`k2count/pats.py`).
+- *Painter structure without E1485.* That is: uniform fibres, plus "pr is the unique
+  minimum-degree midpoint". It has models at orders 6 and 12 with k = 1, and at order 12 with
+  k = 3. So E1485 is genuinely needed (`sonly/sonly.py`).
+
 ## Lean
 
 - `lean/Wcg/Basic.lean` is checked with Lean 4.33.1 and Mathlib. It contains:
