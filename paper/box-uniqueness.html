@@ -1,0 +1,184 @@
+<title>Non-Unique Minimal Boxes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (~66ch) with full-width tables and code; mineral-cool ink on pale slate. */
+:root {
+  --bg: #f5f7f9;
+  --ink: #1b232d;
+  --muted: #5a6573;
+  --rule: #d5dbe2;
+  --accent: #0e6a74;
+  --tint: #e6eef0;
+  --code: #edf1f4;
+  --open: #8a5a00;
+  --open-bg: #fbf0d9;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161b; --ink: #e2e8ee; --muted: #9aa6b2; --rule: #2a333c; --accent: #64c5cf;
+    --tint: #16242a; --code: #19212a; --open: #f2c56b; --open-bg: #2c2412; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161b; --ink: #e2e8ee; --muted: #9aa6b2; --rule: #2a333c; --accent: #64c5cf;
+  --tint: #16242a; --code: #19212a; --open: #f2c56b; --open-bg: #2c2412; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--serif); font-size: 1.12rem; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+main { max-width: 44rem; margin: 0 auto; display: grid; gap: 1.1rem; }
+main > * { min-width: 0; }
+header { display: grid; gap: .6rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); }
+.kicker { font-family: var(--sans); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.08; margin: 0; font-weight: 600; text-wrap: balance; }
+.sub { font-size: 1.2rem; color: var(--muted); margin: 0; font-style: italic; }
+.status { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-family: var(--sans); font-size: .82rem; }
+.chip { padding: .2rem .6rem; border-radius: 999px; background: var(--tint); color: var(--accent); font-weight: 600; }
+.chip.open { background: var(--open-bg); color: var(--open); }
+h2 { font-size: 1.45rem; margin: 1.6rem 0 0; line-height: 1.25; text-wrap: balance; }
+h2 .num { font-family: var(--sans); font-size: .85rem; color: var(--accent); letter-spacing: .04em; margin-right: .5rem; }
+h3 { font-family: var(--sans); font-size: .95rem; font-weight: 600; margin: .8rem 0 0; letter-spacing: .01em; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+var, .m { font-style: italic; }
+.abstract { background: var(--tint); padding: 1rem 1.2rem; border-radius: 6px; display: grid; gap: .6rem; }
+.abstract strong { font-family: var(--sans); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.result { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; display: grid; gap: .45rem; }
+.result .label { font-family: var(--sans); font-weight: 600; font-size: .92rem; }
+.result .lean { font-family: var(--mono); font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+ul, ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .35rem; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: .86rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .38rem .6rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; }
+td:first-child, th:first-child { text-align: left; }
+caption { caption-side: bottom; text-align: left; padding-top: .5rem; color: var(--muted); font-size: .8rem; font-family: var(--sans); }
+pre { background: var(--code); padding: .9rem 1rem; border-radius: 6px; overflow-x: auto; font-family: var(--mono); font-size: .8rem; line-height: 1.5; margin: 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code); padding: .05rem .3rem; border-radius: 3px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.eq { text-align: center; font-size: 1.15rem; padding: .3rem 0; overflow-x: auto; }
+.note { font-family: var(--sans); font-size: .86rem; color: var(--muted); }
+.refs { font-size: .98rem; }
+footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-family: var(--sans); font-size: .82rem; color: var(--muted); display: grid; gap: .4rem; }
+</style>
+
+<main>
+<header>
+  <div class="kicker">Research note · 9 December 2026</div>
+  <h1>Non-Unique Minimal Boxes</h1>
+  <p class="sub">A negative answer to a question of Rotgé and Tenenbaum on integral boxes of minimal surface, checked in Lean 4</p>
+  <div class="status">
+    <span class="chip">Question answered: no</span>
+    <span class="chip">Lean: every dimension k ≥ 3</span>
+    <span class="chip">Smallest k = 3 example: n = 3 232 819 590</span>
+  </div>
+</header>
+
+<section class="abstract">
+  <strong>Abstract</strong>
+  <p>Given a volume <var>n</var> and a dimension <var>k</var>, choose integer edges <var>d</var><sub>1</sub> ≤ ⋯ ≤ <var>d<sub>k</sub></var> with product <var>n</var> so that the surface of the box is minimal. Rotgé and Tenenbaum (J. Number Theory, 2026) proved the minimiser unique for <var>k</var> = 2. For <var>k</var> ≥ 3 they left uniqueness open, reporting numerical evidence for <var>k</var> ∈ {3, 4, 5} and <var>n</var> ≤ 10<sup>8</sup>.</p>
+  <p>Uniqueness fails. The volume 3 232 819 590 = 2·3·5·7³·11·13⁴ has two minimal boxes, 1183 × 1617 × 1690 and 1274 × 1365 × 1859, with equal half-surface 6 644 911. Appending a prime edge larger than the volume carries two minimal boxes into the next dimension, so uniqueness fails for every <var>k</var> ≥ 3. Both statements are proved in Lean 4 against the formalisation of the question in Google DeepMind's <em>formal-conjectures</em>. An exhaustive search over all volumes up to this one shows that it is the smallest volume with two minimal boxes in dimension three.</p>
+</section>
+
+<h2><span class="num">1</span>The question</h2>
+<p>A <var>k</var>-dimensional box with integer edges <var>d</var><sub>1</sub>, …, <var>d<sub>k</sub></var> has surface 2 Σ<sub><var>h</var></sub> Π<sub><var>m</var>≠<var>h</var></sub> <var>d<sub>m</sub></var>. For a fixed volume <var>n</var> = <var>d</var><sub>1</sub>⋯<var>d<sub>k</sub></var> this is <var>n</var> times 2 Σ 1/<var>d<sub>h</sub></var>. Rotgé and Tenenbaum [1] study the sorted minimiser (ϱ<sub>1</sub>(<var>n</var>), …, ϱ<sub><var>k</var></sub>(<var>n</var>)) and the mean values of its edges. For <var>k</var> = 2 the minimiser is the pair of divisors on either side of √<var>n</var>, so it is unique. In general they write:</p>
+<p class="result" style="font-style:italic">“We note in passing that uniqueness of the solution to problem (P<sub><var>n</var>,<var>k</var></sub>) is not necessarily granted in the general case. We leave this question open for the time being and merely indicate that numerical tests show that uniqueness holds for <var>k</var> ∈ {3, 4, 5} and <var>n</var> ⩽ 10<sup>8</sup>.”</p>
+<p>MathWorld lists the question as open [3], and formal-conjectures states it as <code>Arxiv.«2602.02349».minimum_surface_box_unique</code> [2]:</p>
+<pre><code>theorem minimum_surface_box_unique :
+    ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d</code></pre>
+
+<h2><span class="num">2</span>Two minimal boxes in dimension three</h2>
+<div class="result">
+  <div class="label">Theorem 1</div>
+  <p>Let <var>n</var> = 3 232 819 590 = 2 · 3 · 5 · 7³ · 11 · 13⁴. Every factorisation <var>n</var> = <var>abc</var> into positive integers satisfies <var>ab</var> + <var>bc</var> + <var>ca</var> ≥ 6 644 911. Equality holds exactly for the sorted triples (1183, 1617, 1690) and (1274, 1365, 1859).</p>
+  <div class="lean">Box.lower_bound · Box.not_minimum_surface_box_unique</div>
+</div>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>box (sorted)</th><th>factorisation</th><th>half-surface</th></tr></thead>
+  <tbody>
+    <tr><td>1183 × 1617 × 1690</td><td>7·13² × 3·7²·11 × 2·5·13²</td><td>6 644 911</td></tr>
+    <tr><td>1274 × 1365 × 1859</td><td>2·7²·13 × 3·5·7·13 × 11·13²</td><td>6 644 911</td></tr>
+    <tr><td>1183 × 1470 × 1859</td><td>7·13² × 2·3·5·7² × 11·13²</td><td>6 670 937</td></tr>
+  </tbody>
+  <caption>The two minimisers and the next-best box of volume 3 232 819 590. The cube root of the volume is about 1478.</caption>
+</table>
+</div>
+<p>An exhaustive search over every volume <var>n</var> ≤ 3 232 819 590 and every sorted triple (<code>search/box/exh3.c</code>, about 80 minutes of CPU time) found no other tie. So this is the smallest example in dimension three, about 32 times larger than the bound of the published check.</p>
+<p>Multiplying all edges by 13 or by 13² gives two more volumes with exactly two minimisers each. Those volumes are 7 102 504 639 230 = 2·3·5·7³·11·13⁷ and 15 604 202 692 388 310 = 2·3·5·7³·11·13¹⁰. They are the only ties among the 13-smooth integers up to 10<sup>18</sup>.</p>
+
+<h2><span class="num">3</span>Every dimension k ≥ 3</h2>
+<p>Write hs(<var>f</var>) = Σ<sub><var>i</var></sub> Π<sub><var>j</var>≠<var>i</var></sub> <var>f<sub>j</sub></var> for half the surface. Appending an edge <var>x</var> gives hs(<var>f</var>, <var>x</var>) = Π<var>f</var> + <var>x</var>·hs(<var>f</var>).</p>
+<div class="result">
+  <div class="label">Lemma 2 (lifting)</div>
+  <p>Let <var>q</var> be a prime with <var>q</var> &gt; <var>M</var>. The minimal (<var>k</var>+1)-dimensional boxes of volume <var>Mq</var> are exactly the boxes (<var>f</var>, <var>q</var>), where <var>f</var> is a minimal <var>k</var>-dimensional box of volume <var>M</var>.</p>
+  <div class="lean">Box.isMin_snoc (the inclusion used below)</div>
+</div>
+<p><em>Proof.</em> Let <var>g</var> = (<var>h</var>, <var>t</var>) be a sorted box of volume <var>Mq</var>, with <var>t</var> its largest edge.</p>
+<ul>
+  <li>If <var>q</var> divided an edge of <var>h</var>, that edge and <var>t</var> would both be at least <var>q</var>. Their product would be at least <var>q</var>² &gt; <var>Mq</var>, which is impossible. So <var>t</var> = <var>qs</var> with Π<var>h</var> · <var>s</var> = <var>M</var>.</li>
+  <li>If <var>s</var> = 1, then hs(<var>g</var>) = <var>M</var> + <var>q</var>·hs(<var>h</var>), and <var>h</var> has volume <var>M</var>.</li>
+  <li>If <var>s</var> ≥ 2, multiply the largest edge of <var>h</var> by <var>s</var>. This gives a sorted box <var>h′</var> of volume <var>M</var> with hs(<var>h′</var>) ≤ <var>s</var>·hs(<var>h</var>) − (<var>s</var> − 1). So hs(<var>g</var>) ≥ <var>q</var>(<var>S</var> + 1) &gt; <var>M</var> + <var>qS</var>, where <var>S</var> is the least half-surface in dimension <var>k</var> and volume <var>M</var>. ∎</li>
+</ul>
+<div class="result">
+  <div class="label">Theorem 3</div>
+  <p>For every <var>k</var> ≥ 3 there is a volume <var>n</var> with at least two sorted minimal-surface boxes in dimension <var>k</var>.</p>
+  <div class="lean">Box.not_unique_of_three_le : 3 ≤ k → ∃ n, 1 ≤ n ∧ ¬ ∃! d : SideTuple n k, IsMinimizer d</div>
+</div>
+<p>For <var>k</var> = 4 one may take <var>q</var> = <var>n</var> + 1 = 3 232 819 591, which is prime. A direct enumeration confirms that <var>nq</var> = 10 451 122 504 720 587 690 has exactly the two minimal boxes (1183, 1617, 1690, <var>q</var>) and (1274, 1365, 1859, <var>q</var>).</p>
+
+<h2><span class="num">4</span>Why ties hide from small searches</h2>
+<p>Put <var>t</var> = <var>n</var><sup>1/3</sup> and write the edges of a box as <var>t</var> + α, <var>t</var> + β, <var>t</var> + γ. Two boxes of the same volume and the same half-surface satisfy</p>
+<p class="eq">Δ(αβγ) = <var>t</var>² · Δ(α + β + γ),</p>
+<p>and Δ(α + β + γ) is a nonzero integer. So both boxes deviate from the cube by at least about <var>t</var><sup>2/3</sup>. Integers with many divisors near <var>n</var><sup>1/3</sup> have minimisers closer to the cube than that, so they cannot tie.</p>
+<p>The data fit this. Among <var>n</var> ≤ 2·10<sup>7</sup>, the gap between the best and second-best box is 1 for 44 integers, 2 for 75, 3 for 75 and 4 for 102. It is never 0.</p>
+<p>A tie needs a volume whose divisors avoid the cube root. In the example, 13⁴ carries most of the volume, and both minimisers sit about 20% from <var>n</var><sup>1/3</sup>. This suggested searching volumes with lopsided factorisations far beyond 10<sup>8</sup>. A scan of all 13-smooth volumes up to 10<sup>18</sup> (958 453 of them, five minutes on one core) found the family above.</p>
+
+<h2><span class="num">5</span>The Lean proof</h2>
+<p>The proof uses Lean 4 with Mathlib v4.33.1. Every theorem depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>; there is no <code>sorry</code> and no <code>native_decide</code>.</p>
+<ul>
+  <li><code>LowerBound.lean</code> proves Theorem 1's inequality.
+    <ul>
+      <li>The smallest edge satisfies <var>a</var> ≤ 1478, because 1479³ exceeds the volume. Non-divisors are discarded by <code>omega</code>.</li>
+      <li>For 70 of the 74 divisors <var>a</var> ≤ 1478, the bound 4<var>bc</var> ≤ (<var>b</var> + <var>c</var>)² closes the case.</li>
+      <li>For <var>a</var> ∈ {1274, 1365, 1430, 1470}, only the <var>b</var> in a window just below √(<var>bc</var>) remain, 1019 values in all. Each one is checked by <code>interval_cases</code> and <code>omega</code>.</li>
+      <li>The file compiles in about 40 seconds.</li>
+    </ul>
+  </li>
+  <li><code>Counterexample.lean</code> builds the two boxes as formal-conjectures' <code>SideTuple</code> and refutes <code>minimum_surface_box_unique</code> with that file's own definitions.</li>
+  <li><code>Lift.lean</code> proves Lemma 2 for ℕ-valued tuples (<code>Fin.snoc</code>).</li>
+  <li><code>AllDimensions.lean</code> inducts from <var>k</var> = 3 using Euclid's theorem for the primes <var>q</var>, then transfers the result to <code>SideTuple</code>.</li>
+</ul>
+
+<h2><span class="num">6</span>What is left</h2>
+<ul>
+  <li>Are there infinitely many volumes with a tie in dimension 3? The lift gives infinitely many in every dimension <var>k</var> ≥ 4: take any prime <var>q</var> &gt; <var>n</var>.</li>
+  <li>What are the smallest examples for <var>k</var> = 4 and <var>k</var> = 5? The lifted examples are about 10<sup>19</sup> and 10<sup>38</sup>, while the published search covers 10<sup>8</sup>.</li>
+  <li>Mean values: as Rotgé and Tenenbaum note, their estimates hold for any choice of minimiser, so they are unaffected.</li>
+</ul>
+
+<h2><span class="num">7</span>References</h2>
+<ol class="refs">
+  <li>J. Rotgé and G. Tenenbaum, <em>On integral boxes of minimal surface</em>, J. Number Theory 289 (2026) 85–95; <a href="https://arxiv.org/abs/2602.02349">arXiv:2602.02349</a>.</li>
+  <li>google-deepmind/formal-conjectures, <a href="https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean"><code>FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean</code></a>.</li>
+  <li>E. W. Weisstein, <a href="https://mathworld.wolfram.com/Minimum-SurfaceIntegralBox.html">Minimum-Surface Integral Box</a>, MathWorld.</li>
+  <li>OEIS <a href="https://oeis.org/A075777">A075777</a>: minimal surface area of a cuboid of volume n.</li>
+</ol>
+
+<footer>
+  <div>Code, Lean proofs and search programs: <a href="https://github.com/evanmroche/graffiti-lean/tree/box-uniqueness">github.com/evanmroche/graffiti-lean</a> (branch <code>box-uniqueness</code>): <code>lean/Box/</code>, <code>search/box/</code>, <code>notes/box/</code>.</div>
+  <div>Found and formalised with Claude Code (Anthropic).</div>
+</footer>
+</main>

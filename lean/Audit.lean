@@ -7,6 +7,7 @@ import WOWIIDisproofs.Wowii425d
 import WOWIIDisproofs.Wowii444
 import Crystal.Bridge
 import Box.Counterexample
+import Box.AllDimensions
 
 /-! Axiom audit. Run `lake env lean Audit.lean` after `lake build`.
 Every line should list only `propext`, `Classical.choice` and `Quot.sound`. -/
@@ -42,3 +43,5 @@ Every line should list only `propext`, `Classical.choice` and `Quot.sound`. -/
 -- Minimal-surface boxes are not unique (Rotgé–Tenenbaum question, arXiv 2602.02349)
 #print axioms Box.lower_bound
 #print axioms Box.not_minimum_surface_box_unique
+#print axioms Box.isMin_snoc
+#print axioms Box.not_unique_of_three_le
