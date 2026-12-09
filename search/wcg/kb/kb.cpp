@@ -605,7 +605,7 @@ int main(int argc, char **argv) {
                 for (size_t i = 0; i < axioms.size(); i++) { consts(EQS[i].l, axc); consts(EQS[i].r, axc); }
                 set<int> gc; for (auto &g : goals) { consts(g.first, gc); consts(g.second, gc); }
                 for (int c : gc) if (!axc.count(c)) SKOLEMS.insert(c);
-                if (!axc.empty()) FILLER = mk(*axc.begin(), -1, -1);
+                if (!axc.empty()) FILLER = mk(*axc.begin(), -1, -1); else FILLER = mkvar(0);
                 ofstream lo(getenv("LEANOUT"));
                 if (getenv("LEANPREFIX")) PFX = getenv("LEANPREFIX");
                 bool hdr = getenv("LEANHEADER") != nullptr;

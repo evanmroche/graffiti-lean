@@ -1,0 +1,6 @@
+PROOF FOUND after 6 steps
+E1: ((X0*X1)*(X1*(X2*X0))) = X1   [axiom ax0]
+E2: (((X0*X1)*(X1*X2))*X2) = (X1*X2)   [cp E1 E1]
+E3: (((X0*(X1*X2))*X3)*(X3*X0)) = X3   [cp E1 E1]
+E6: ((X0*((X0*X1)*X2))*X2) = ((X0*X1)*X2)   [cp E2 E3]
+GOAL uses: E6

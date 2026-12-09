@@ -1,0 +1,8 @@
+PROOF FOUND after 30 steps
+E2: ((X0*X1)*(X1*(X2*X0))) = X1   [axiom ax0]
+E4: (((X0*(X1*X2))*X3)*(X3*X0)) = X3   [cp E2 E2]
+E5: (((X0*X1)*X2)*(X2*X0)) = X2   [cp E4 E2]
+E13: (X0*((X0*X1)*(X2*((X1*X3)*X0)))) = (X0*X1)   [cp E2 E5]
+E30: ((a*s)*(((a*s)*b)*((s*a)*a))) = ((a*s)*b)   [axiom ax1]
+E31: (a*((a*s)*b)) = (a*s)   [cp E13 E30]
+GOAL uses: E31
