@@ -397,9 +397,9 @@ Write P(x) for "x → xw is tight for every w ∈ H" (property (TR) at x), and P
   - A single RC step does not connect the H-rows of Γ_x. In most models there is no a with
     a → ux and ax = u′x. So TL does not follow from RC alone.
 - **TL duality in the base case (proved).** In the H-rows × V-columns block of the table, each
-  x ∈ U appears in row ax at columns x·I(a), and in row bx at columns x·I(b). Each column r ∈ V
-  carries the labels {ur : u ∈ ...}, i.e. O(u)·r for each u ∈ K. Matching column-sets per label
-  is the same as matching label-sets per column. So TL holds on all of U iff dual-TL
+  x ∈ U appears in row ux at columns x·I(u), one row for each u ∈ K. In the rows O(u), each
+  column r ∈ V carries the labels O(u)·r. Matching column-sets per label is the same as matching
+  label-sets per column. So TL holds on all of U iff dual-TL
   (O(u)·r = O(u′)·r) holds on all of V. Symmetrically, dual-TL on U holds iff TL on V does.
 - **Chain lemma (proved).** Suppose P(y) holds for every y with d(y) < d(x), and TL fails at x,
   say p = ux and s = xw with p·s ≠ x.
