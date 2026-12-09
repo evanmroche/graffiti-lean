@@ -265,6 +265,21 @@ between the results above and the full conjecture.
   - −f(y) is the minimum of f over the in-neighbours of y.
   - Hall's theorem then gives #{f ≥ s} ≥ #{f ≤ −s} for all s.
   - The conjecture needs the reverse inequality, which no pairing found so far provides.
+- *Reformulations of U = K (proved equivalences).* Let U ⊇ K and V ⊇ H be the classes of
+  Cg(K×K) over u_Q and h_Q.
+  - U = K ⟺ V = H. If V ⊆ H, every x ∈ U has a tight out-neighbour of degree N/d(x) = D in V,
+    so d(x) = k.
+  - For u ∈ K, the map π_u(x) = (ux)(xu) sends every x to the good midpoint of its u-cell.
+    Every good midpoint lies in U, since π_u(x) ∈ V·V ⊆ U. Hence F_u := O(u)·I(u) is a
+    k²-element subset of U containing K.
+  - Therefore U = K ⟺ U = F_u ⟺ π_u fixes U pointwise ⟺ each u-cell meets U exactly once.
+- *Exhaustive SAT checks (`sat/homT_hh.py`, `sat/homQ2.py`, `sat/gen_deg.py`).*
+  - Order 16 with a homomorphism onto T: every degree pattern allowed by the proved constraints
+    has H·H ⊆ K.
+  - No weak central groupoid maps onto T×T with class sizes (4,4,6,6) (order 20) or (9,9,3,3)
+    (order 24).
+  - No weak central groupoid of order 10 exists (general search, no quotient assumed; also by
+    hand from the β identities).
 
 ## Lean
 
