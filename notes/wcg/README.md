@@ -414,8 +414,14 @@ Write P(x) for "x → xw is tight for every w ∈ H" (property (TR) at x), and P
     - (5,8), (6,8) and (7,8) are UNSAT with the table left free for the solver (229, 191 and
       179 s).
     - For the record, (3,9) and (4,10) are also UNSAT (112 s and 2 s).
-  - k = 4: degrees are {4, 6}. The two-degree base case would force N = 32, and |H| < 16 is
-    excluded by the tiling inequalities.
+  - k = 4: degrees are {4, 6}, so M = K ⊔ H is a two-degree model.
+    - *β = γ in two-degree models (proved).* For w ∈ H, count the K-labelled cells of
+      (I(w) ∩ H) × (O(w) ∩ H) in two ways. Each such cell carries a label of degree < D, so a
+      label in K. Each H-row of I(w) × O(w) contains exactly D − k of them, and so does each
+      H-column. Hence (D − γ_w)(D − k) = (D − β_w)(D − k), so β_w = γ_w.
+    - Then Σβ² = Σβγ = |K|² and Σβ = k|K|. Cauchy–Schwarz gives |H| ≥ k² for every two-degree
+      model.
+    - So a minimal counterexample of this kind is the base case, which forces N = 2k² = 32 ≠ 24.
 - **Order 27** is excluded by tiling alone. Its only possible k is 3, with degrees {3, 9}, and
   |K| + |H| = 27 contradicts |H| ≤ |K|(k+1) − |K|²/k.
 - **Consequence: every finite weak central groupoid of order ≤ 27 has order n² or 2n².**
