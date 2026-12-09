@@ -300,8 +300,11 @@ between the results above and the full conjecture.
   - For N = 20 and N = 28 no pattern survives, so the base case is impossible by counting alone.
     At N = 20 the identity forces |H| = 10 − |K|, which contradicts |H| ≤ min(2|K|, |K|²)
     unless |K| = 4 = k², and that forces U = K.
-  - For N = 24 the surviving patterns are being checked by SAT with all proved constraints
-    (`sat/homT_abl.py`). So far every pattern has no model.
+  - For N = 24 the surviving patterns were checked by SAT with all proved constraints
+    (`sat/homT_abl.py`).
+    - k = 2: all 178 patterns have no model.
+    - k = 3: 12 of the 14 patterns have no model. Two hard patterns are still running:
+      (|K|,|H|) = (3,9), where K×K → H is a bijection, and (4,8).
 
 ## Lean
 
