@@ -523,6 +523,29 @@ for |K| = 2. **So for k = 2 the whole question reduces to excluding degree-4 clo
   impossible, since every element of V has out-neighbours in U. But that statement is
   equivalent to "no clone lies in U", so it is not an independent route.
 
+- *Case (b) local structure (proved).* If {v₁, v₂} ∩ {w₁, w₂} = {c}, then:
+  - xx = c, cc = x and xc = cx = A;
+  - xA = Ax = c and Ac = cA = x;
+  - the other tight neighbours satisfy xC = v₂, Bx = w₂, x·w₂ = B and v₂·x = C.
+  This is exactly how degree-2k clones behave in genuine models.
+- *SAT cores.* At order 24 the clone configuration is UNSAT in 5–12 s. Even after trimming, its
+  unsatisfiable core has 234 (x, y)-instance groups, 167 of which involve unnamed elements. So
+  unlike degree 3, the clone contradiction is global.
+- *Equivalent forms of the crux.* All of the following are equivalent, in the base case, to "no
+  clone-like element lies in U":
+  - "Z is a union of Cg(K×K)-classes";
+  - "U ⊆ Z";
+  - "w·U ⊆ H for w = uu". With the band injectivity a ↦ (wa, aw), this would give
+    |U| ≤ |w·K|·|K·w| ≤ |K|².
+  None of them is an independent route. For clones in genuine models, Cg(a, x) has no uniform
+  shape.
+- *Number theory.* Degree 3 is excluded, so in the base case the minimal degree in U ∖ K is 4.
+  Its tight partners have even degree N/4, so 8 | N.
+  - If every element of U ∖ K had degree 4, the edge identity would give c² − 12c + 16 = 0,
+    which has no integer root. So a counterexample also needs elements of degree > 4 in U ∖ K.
+  - Counting with all the Hall-type constraints still leaves every order N ≥ 32 with 8 | N
+    (`k2count/pats3.py`).
+
 Clones do occur in genuine models (C4 × T × T has twelve, of degrees 4 and 8). So excluding them
 must use |K| = 2; SAT does so at orders 16, 24 and 32.
 
