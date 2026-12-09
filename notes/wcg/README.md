@@ -389,6 +389,13 @@ Write P(x) for "x → xw is tight for every w ∈ H" (property (TR) at x), and P
   pentagon bijections are the special case p ∈ O(u), w ∈ I(u) with the same u ∈ K. HP holds in
   every model checked, including the twisted ones. By the dual of the TL analysis, HP is
   equivalent to the dual statement "O(u)·s = O(u′)·s for all s and u, u′ ∈ K".
+- **Dual RC (proved).** For every 2-path x → r → z, R_r⁻¹(x) ⊆ R_{xz}⁻¹(x). In equational
+  form this is q·((qr)(rt)) = qr. By the rotation identity (v(by) = b ⟺ (yv)b = v) it is
+  equivalent to ((rt)q)(qr) = q, which is E2162. Together with RC, the rows of Γ_x are ordered
+  along in-edges (a → p ⟹ row(p) ⊆ row(ax)), and its columns along out-edges
+  (r → z ⟹ col(r) ⊆ col(xz)). Both versions also hold in every model checked.
+  - A single RC step does not connect the H-rows of Γ_x. In most models there is no a with
+    a → ux and ax = u′x. So TL does not follow from RC alone.
 - **Chain lemma (proved).** Suppose P(y) holds for every y with d(y) < d(x), and TL fails at x,
   say p = ux and s = xw with p·s ≠ x.
   1. Put x′ = p·s. It is the good midpoint of p → x → s, so d(x′) < d(x) (Lemma 10), and
