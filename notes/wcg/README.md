@@ -133,6 +133,48 @@ property. ∎
 The theorem is sharp: the twisted 32-element model has minimum degree 1 and no homomorphism
 onto T.
 
+## The general case: what is proved
+
+Let k be the minimum degree, D the maximum degree, K the vertices of degree k and H those of
+degree D. A tight edge is an edge x → y with d(x)d(y) = N, equivalently L_x⁻¹(y) = O(y).
+
+**Lemma 10 (midpoint minimality).** If a → v → z and v ≠ az, then d(v) > d(az).
+- *(RC)* (a((as)w))w = (as)w. This is an E1485 identity, prover-checked in `kb/RC.out`. Writing
+  v = as, it says that R_v(z) ⊆ R_{az}(z).
+- *Strictness.* Put w = z((sa)a). Then (az)w = z by E1485. If also vw = z, the prover derives
+  v = az (`kb/ST_sa.out`).
+- Hence |R_v(z)| < |R_{az}(z)|, and |R_x(z)| = N/d(x) by Theorem 4.
+
+**Corollary 11.**
+1. Every vertex has a tight out-edge. Its tight out-neighbours are exactly its out-neighbours of
+   minimal degree. *Proof:* if y has minimal degree in O(x), Lemma 10 forces xz = y for every
+   z ∈ O(y).
+2. kD = N.
+3. For u ∈ K, every edge at u is tight, and M = ⊔_{w∈O(u)} O(w).
+4. K·K = H, and the multiplication K × K → H has fibres (I(w)∩K) × (O(w)∩K).
+5. Any two elements of K are joined by exactly one 2-path, and it runs through H.
+6. |H| ≥ |K|.
+7. Any congruence θ that preserves degrees satisfies (RL): a 2-path whose image in M/θ is good is
+   good.
+
+**Theorem 12 (reduction).** Suppose a congruence θ satisfies (RL) and M/θ has an element of
+out-degree 1. Then |M| = d(u)²·|M/θ|, where u is any element of that class. By Theorem 9,
+|M/θ| = 2^a, so |M| is n² or 2n².
+- *Proof sketch.* (RL) makes rows lift from the quotient.
+- Every vertex then has exactly d(u) out-neighbours in its "tight" class.
+- Tight 2-paths from x hit each element of the class σ²q(x) exactly once.
+- So every class has d(u)² elements.
+- For the base case |Q| = 2, Tao's block identities AB = BC = CA = CB = J give B·J = J·B. That
+  forces constant row and column sums, so |M| = 2β².
+
+**What is missing.** A congruence that preserves degrees and has an out-degree-1 quotient.
+θ = Cg(K × K) always has such a quotient, because H = K·K becomes one class. It preserves degrees
+as soon as
+  (SQ) ww ∈ K for every w ∈ H,
+which is equivalent to |H| ≤ |K|, using trace(X) = |K| for X(w,w′) = [ww′ ∈ K]. (SQ), H·H ⊆ K,
+|K| = |H| = k², and x·H = T(x) all hold in every model checked. The checked models include products
+with the non-natural central groupoids of order 9 (`cg9.c`).
+
 ## Computer checks
 
 The models checked are the following.
