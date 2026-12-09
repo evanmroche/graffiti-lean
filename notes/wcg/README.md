@@ -278,8 +278,15 @@ between the results above and the full conjecture.
     has H·H ⊆ K.
   - No weak central groupoid maps onto T×T with class sizes (4,4,6,6) (order 20) or (9,9,3,3)
     (order 24).
-  - No weak central groupoid of order 10 exists (general search, no quotient assumed; also by
-    hand from the β identities).
+  - **No weak central groupoid of order 10, 12 or 14 exists.**
+    - Order 12: the general search `sat/gen_deg2.py` assumes no quotient. It uses per-element
+      degrees, the proved tightness, Cor 5 and midpoint-minimality constraints, and
+      L_0-symmetry breaking. It returns UNSAT for k = 2 (966 s) and k = 3 (119 s). The case k = 1
+      would force order 2^a.
+    - Order 10: the same search gives UNSAT.
+    - Orders 10 and 14, by hand: only degrees {2, N/2} occur. The two-degree identities
+      Σβ = k|K| and Σβ² = |K|², with 1 ≤ β ≤ 2, admit only |K| + |H| ∈ {6, 8}.
+    - Order 15: one two-degree configuration (|K| = 5, |H| = 10, mixed β) is still open.
 - *Counting lemmas (proved).* For every x ∈ M:
   - K·x = I(x) ∩ H, and u ↦ ux has fibres T⁻(w). Hence Σ_{w∈I(x)∩H} γ_w = |K|.
   - Dually, x·K = O(x) ∩ H and Σ_{w∈O(x)∩H} β_w = |K|.
