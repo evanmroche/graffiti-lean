@@ -408,6 +408,66 @@ Write P(x) for "x → xw is tight for every w ∈ H" (property (TR) at x), and P
   The chain does not close by itself: the configuration it produces is consistent with TL
   failing at x.
 
+## The Degree-3 Lemma (k = 2, |K| = 2): proved for every order
+
+**Lemma.** Let M be a finite weak central groupoid with minimum degree k = 2 and exactly two
+minimum-degree elements, K = {a, b}. Write A = aa, B = ab, C = ba, E = bb, so H = {A, B, C, E}.
+Then no element of M has degree 3.
+
+*Setup (all proved earlier).*
+- K×K → H is a bijection, β ≡ γ ≡ 1, and T(A) = T(C) = {a}, T(B) = T(E) = {b}.
+- For every y: ay ∈ {A, B}, by ∈ {C, E}, ya ∈ {A, C} and yb ∈ {B, E}.
+- O(A) = {y : ay = A}, and similarly for B, C, E. I(A) = {y : ya = A}, and similarly.
+- Rows of H have fibres of size 2. Lemma 2 gives |w·I(y)| = N/d(yw) exactly.
+- The table bits: L_a is a bijection I(a) = {A, C} → {A, B}, giving a bit α with
+  (aA, aC) = (A, B) when α = 0 and (B, A) when α = 1. Likewise α′ for a on I(b), β for b on
+  I(a), and β′ for b on I(b).
+- Tightness then fixes the H×K values. For example (aw)·a = w for w ∈ I(a).
+
+*Step 1: shape.*
+- Let d(x) = 3. Then O(x) ∩ H = x·K has 2 elements. T(x) ≠ ∅ and T(x) ∩ H = ∅, so
+  O(x) = {xa, xb, v} with v tight and d(v) = N/3. Dually I(x) = {ax, bx, v′}.
+- In Γ_x the H-rows ax and bx each have exactly 2 x-cells, one of them in column v. The H-columns
+  xa and xb each have 2 x-cells, one of them in row v′. Every other cell carries a label of
+  degree < 3, so a label in K.
+- So the 2×2 block (K·x) × (x·K) has a permutation of x-cells. An x-cell needs T(p) ≠ T⁻(r), and
+  a K-cell needs T(p) = T⁻(r). This leaves four types for (ax, bx, xa, xb):
+  - (A, E, C, B), with x = AC = EB;
+  - (B, C, A, E), with x = BA = CE;
+  - (A, E, A, E), with x = AE = EA;
+  - (B, C, C, B), with x = BB = CC.
+
+*Step 2: quadrants.*
+- RC and dual RC (rows ordered along in-edges, columns along out-edges) give
+  L_x⁻¹(xa) ⊆ O(xa) ∖ O(xb) and L_x⁻¹(xb) ⊆ O(xb) ∖ O(xa).
+- Hence O(v) = L_x⁻¹(v) ⊇ Q_AE ∪ Q_BC, where Q_PQ = {y : ay = P, by = Q}. Dually
+  I(v′) ⊇ {y : (ya, yb) ∈ {(A, E), (C, B)}}.
+- O(v) contains exactly one element of {A, C} and one of {B, E}. So α = β and α′ = β′.
+  Dually α = α′. Write ε for the common bit.
+- In every type, x itself lies in Q_AE ∪ Q_BC and in the dual set. So v → x and x → v′, which
+  forces v′ = v. Hence I(x) = K·x ∪ {v}, O(x) = x·K ∪ {v}, and x → v → x are both tight.
+
+*Step 3: contradictions.*
+- For fixed type and ε, every value x·w (w ∈ H) is forced by L_x⁻¹(xa) ⊆ O(xa) ∖ O(xb). Hence
+  va and vb are forced too.
+- Lemma 2 for the pairs (w, x) with w ∈ K·x then gives |w·I(x)| = N/d(xw) ∈ {2, 3}. The other
+  inputs are T(v) ⊆ v·I(u), and uniqueness of the minimum-degree midpoint of (v, x), which forces
+  vx = v whenever O(v) ∩ I(x) ∩ H has 0 or 2 elements.
+- The eight cases:
+  - AC=EB, ε=0: L_C⁻¹(A) ⊇ {a, AE, x}, three distinct elements in a fibre of size 2.
+  - AC=EB, ε=1: vx = v, but L_v⁻¹(A) = A·I(x) ∋ x forces vx = A.
+  - AE=EA, ε=0: A·I(x) = {a, x} must have N/d(v) = 3 elements.
+  - AE=EA, ε=1: x ∈ T(v) ⊆ {vA, vC} forces vA = x. But L_v⁻¹(v) = v·I(x) = {vA, vE, x} has 3
+    distinct elements.
+  - BB=CC, ε=0: v·I(x) = {x} must have 3 elements.
+  - BB=CC, ε=1: B·I(x) = {x, b} must have 3 elements.
+  - BA=CE, ε=0: L_v⁻¹(B) = B·I(x) ∋ x forces vx = B ≠ v.
+  - BA=CE, ε=1: B·I(x) = {BB, b, x} has 3 elements, but L_E⁻¹(B) has 2. ∎
+
+This is the first piece of an order-independent treatment of k = 2. In the base case, the
+minimal degree in U ∖ K is 3 or 4. The degree-4 case (a "clone" x of an element of K, with
+|T(x)| = 2) and the |K| = 3 configurations remain. By SAT they die at every order tried.
+
 ## Faster SAT encoding and order-independence experiments
 
 - **No weak central groupoid of order 24 (now complete).** Every smaller order is excluded, so
