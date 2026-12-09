@@ -1,5 +1,5 @@
 name = "graffiti_lean"
-defaultTargets = ["WOWII177", "WOWII449", "WOWII133", "WOWIIDisproofs", "Crystal", "Box"]
+defaultTargets = ["WOWII177", "WOWII449", "WOWII133", "WOWIIDisproofs", "Crystal", "Box", "Wcg"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -42,3 +42,9 @@ globs = ["Crystal.+"]
 [[lean_lib]]
 name = "Box"
 globs = ["Box.+"]
+
+# Weak central groupoids (ETP equation 1485): degree uniformity, and order 2^m when some
+# element has out-degree 1
+[[lean_lib]]
+name = "Wcg"
+globs = ["Wcg.+"]

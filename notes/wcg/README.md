@@ -224,9 +224,14 @@ between the results above and the full conjecture.
   - the common-neighbour lemma and its mirror;
   - Mehta's fibre bijection;
   - Theorem 4 (`WCG.degree_uniform`).
-- `lean/Wcg/K1Equational.lean` checks every equational lemma used in Theorem 9: KS, T1, T4, T5,
-  T6, J1, J2, and ASSOC from twisted commutativity. Each step replays one step of the completion
-  prover's derivation, with the parent instances written out explicitly.
+- `lean/Wcg/K1Eq.lean` checks every equational lemma used in Theorem 9: KS, T1, T4, T5, T6, J1,
+  J2, and ASSOC from twisted commutativity. Each step replays one step of the completion prover's
+  derivation, with the parent instances written out explicitly.
+- `lean/Wcg/Count.lean` proves the counting lemma: a finite join-semilattice with bottom, in
+  which every translation has equal-size fibres, has 2^m elements.
+- `lean/Wcg/K1Theorem.lean` proves **Theorem 9**:
+  `WCG.card_eq_two_pow_of_outdeg_one : (outN u).card = 1 → ∃ m, Fintype.card G = 2 ^ m`. It
+  depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Computer checks
 
