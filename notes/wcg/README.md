@@ -312,8 +312,20 @@ between the results above and the full conjecture.
   - For N = 24 the surviving patterns were checked by SAT with all proved constraints
     (`sat/homT_abl.py`).
     - k = 2: all 178 patterns have no model.
-    - k = 3: 12 of the 14 patterns have no model. Two hard patterns are still running:
-      (|K|,|H|) = (3,9), where K×K → H is a bijection, and (4,8).
+    - k = 3: all 14 patterns have no model. The two hard ones need extra structure.
+      - (|K|,|H|) = (3,9): |H| = k|K| = |K|² forces β ≡ γ ≡ 1, so K×K → H is a bijection.
+        Fixing that table (without loss of generality) gives UNSAT in 5 s.
+      - (|K|,|H|) = (4,8): Σγβ = 16, Σγ = Σβ = 12 over 8 rectangles give Σ(γ−1)(β−1) = 0.
+        So every rectangle T⁻(w)×T(w) is a domino: one horizontal domino per row and one
+        vertical domino per column. Up to relabelling K there is a single such table
+        (`sat/dominoes.py`), and fixing it gives UNSAT in 0.8 s.
+    - So the base case is impossible at N = 20, 24 and 28.
+  - *Order 24 over T×T with class sizes (8,8,4,4).* Divisibility forces V-degrees in {6, 12}. The
+    edge identity then forces |K| = 3 and |H| = 5, and SAT gives UNSAT. The other class-size
+    patterns over T×T are excluded by divisibility: (10,10,2,2) forces V ⊆ H, hence U = K.
+    For (6,6,6,6) the submagma U ∪ V would have order 12.
+  - *Divisibility lemma (proved).* For v ∈ V (the class of H), the fibres of L_v lie in
+    classes. Hence N/d(v) divides every class size.
 
 ## Lean
 
