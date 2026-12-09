@@ -175,6 +175,23 @@ which is equivalent to |H| ≤ |K|, using trace(X) = |K| for X(w,w′) = [ww′ 
 |K| = |H| = k², and x·H = T(x) all hold in every model checked. The checked models include products
 with the non-natural central groupoids of order 9 (`cg9.c`).
 
+**Further facts (general case).** Let θ = Cg(K×K), Q = M/θ (so |Q| = 2^a by Theorem 9). Let U ⊇ K
+and V ⊇ H be the classes over u_Q and h_Q.
+- |U| = |V| =: c. Use the partition M = ⊔_{w∈O(u)} O(w): for w ∈ H, L_w has fibres of size k
+  that lie inside single classes.
+- c ≥ k², by counting the edges between U and V: Σ_U d = (c/N)·Σ_V d. Equality holds iff U = K
+  and V = H. So the conjecture reduces to U = K, that is, the class of K contains only vertices
+  of minimum degree.
+- *Grid.* For u ∈ K, M = ⊔ G(w,w′) over w ∈ O(u), w′ ∈ I(u), where G(w,w′) = O(w) ∩ I(w′) is the
+  set of 2-path midpoints of (w,w′). Each cell contains at most one element of K and at least one
+  element of U, namely ww′. Also |K| equals the number of cells whose good midpoint lies in K.
+- *Good 4-cycles.* u → w → ww′ → w′ → u has all four consecutive triples good. So U = K iff these
+  4-cycles close up inside K. The analogous degree statement fails for general good 4-cycles in
+  the twisted model, so a proof must use that u has minimum degree.
+- All of the above was checked against the exotic order-8 and order-16 models, the twisted
+  models, and products with non-natural central groupoids. A SAT search (`search/wcg/sat/`) found
+  no 16-element model with k = 2 and only two minimum-degree elements.
+
 ## Computer checks
 
 The models checked are the following.
