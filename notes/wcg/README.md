@@ -292,10 +292,15 @@ between the results above and the full conjecture.
       n₂ = −K² + 15K − 63 < 0.
     - Orders 2p and prime orders, by hand: for prime N, kD = N forces k = 1. For N = 2p, only
       degrees {2, p} occur, and the β identities give |K| + |H| ∈ {6, 8}.
-  - **Consequence: every finite weak central groupoid of order < 20 has order n² or 2n².**
-    Orders 3, 5, 6 and 7 come from the exhaustive enumeration. Orders 10, 11, 12, 13, 14, 15,
-    17 and 19 are covered above. Order 20 is the smallest open case: the base case (|Q| = 2) is
-    excluded by counting, but |Q| = 1 and |Q| = 4 with class sizes (6,6,4,4) or (8,8,2,2) remain.
+  - **Consequence: every finite weak central groupoid of order ≤ 23 has order n² or 2n².**
+    - Orders 3, 5, 6 and 7 come from the exhaustive enumeration.
+    - Orders 10–15, 17, 19, 21, 22 and 23 are covered above.
+    - Order 20, k = 4: the β identities force (|K|,|H|) = (4,16) with β ≡ 1, which the
+      two-degree search (4,1) excludes.
+    - Order 20, k = 2: the tiling inequalities force |H| = 4 and |K| ∈ {2, 3}. The general search
+      `sat/gen_deg5.py` assumes no quotient structure. It fixes the degrees of K and H and runs
+      each forced K×K table: one table for |K| = 2 and three for |K| = 3 (`sat/ktables.py`).
+      All four are UNSAT, in 55, 9, 5 and 4 s.
 - *Counting lemmas (proved).* For every x ∈ M:
   - K·x = I(x) ∩ H, and u ↦ ux has fibres T⁻(w). Hence Σ_{w∈I(x)∩H} γ_w = |K|.
   - Dually, x·K = O(x) ∩ H and Σ_{w∈O(x)∩H} β_w = |K|.
