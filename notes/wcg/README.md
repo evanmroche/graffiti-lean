@@ -249,6 +249,22 @@ between the results above and the full conjecture.
   - Two-degree models with |K| = kb, |H| = k² and b < k do not exist for (k,b) = (3,1), (3,2)
     and (4,1). These have orders 12, 15 and 20.
   - No weak central groupoid of order 12 has a homomorphism onto T.
+- *Band observation (computer, not proved).* Fix u ∈ K, put w = uu and a ∗ b = (wa)(bw).
+  - In every model, ∗ is idempotent on all of M.
+  - Each class of Cg(K×K) is closed under ∗, and on each class ∗ is a rectangular band with k
+    rows and k columns.
+  - ∗ is associative on M in the product and twisted models, but not in most exotic order-8 and
+    order-16 models.
+  - On K, rows and columns are indexed by X = O(w) ∩ H and Y = I(w) ∩ H, and a ↦ (wa, aw) is
+    injective (proved, by the central law at a ∈ K). So |K| ≤ |X|·|Y|. Equality, which would give
+    |K| = k² if |X| = |Y| = k, is equivalent to H-pairs (x, y) ∈ X × Y having K-midpoints.
+- *Max/min structure (proved).* For u ∈ K, the graph x ~ x·w′ (w′ ∈ I(u)) is k-regular in both
+  directions and contains every tight edge. On it d(x)·d(y) ≥ N. Every vertex has an edge with
+  equality, so with f = log(d/√N):
+  - −f(x) is the minimum of f over the out-neighbours of x;
+  - −f(y) is the minimum of f over the in-neighbours of y.
+  - Hall's theorem then gives #{f ≥ s} ≥ #{f ≤ −s} for all s.
+  - The conjecture needs the reverse inequality, which no pairing found so far provides.
 
 ## Lean
 
