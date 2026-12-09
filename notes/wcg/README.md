@@ -286,7 +286,16 @@ between the results above and the full conjecture.
     - Order 10: the same search gives UNSAT.
     - Orders 10 and 14, by hand: only degrees {2, N/2} occur. The two-degree identities
       Σβ = k|K| and Σβ² = |K|², with 1 ≤ β ≤ 2, admit only |K| + |H| ∈ {6, 8}.
-    - Order 15: one two-degree configuration (|K| = 5, |H| = 10, mixed β) is still open.
+    - Order 15: the general search gives UNSAT (1211 s). By the β identities only
+      |K| ∈ {5, 6} were possible.
+    - Order 21 (k = 3, degrees {3, 7}), by hand: the β identities force
+      n₂ = −K² + 15K − 63 < 0.
+    - Orders 2p and prime orders, by hand: for prime N, kD = N forces k = 1. For N = 2p, only
+      degrees {2, p} occur, and the β identities give |K| + |H| ∈ {6, 8}.
+  - **Consequence: every finite weak central groupoid of order < 20 has order n² or 2n².**
+    Orders 3, 5, 6 and 7 come from the exhaustive enumeration. Orders 10, 11, 12, 13, 14, 15,
+    17 and 19 are covered above. Order 20 is the smallest open case: the base case (|Q| = 2) is
+    excluded by counting, but |Q| = 1 and |Q| = 4 with class sizes (6,6,4,4) or (8,8,2,2) remain.
 - *Counting lemmas (proved).* For every x ∈ M:
   - K·x = I(x) ∩ H, and u ↦ ux has fibres T⁻(w). Hence Σ_{w∈I(x)∩H} γ_w = |K|.
   - Dually, x·K = O(x) ∩ H and Σ_{w∈O(x)∩H} β_w = |K|.
