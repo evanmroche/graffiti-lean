@@ -1,5 +1,5 @@
 name = "graffiti_lean"
-defaultTargets = ["WOWII177", "WOWII449", "WOWII133", "WOWIIDisproofs", "Crystal"]
+defaultTargets = ["WOWII177", "WOWII449", "WOWII133", "WOWIIDisproofs", "Crystal", "Box"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -37,3 +37,8 @@ globs = ["WOWIIDisproofs.+"]
 [[lean_lib]]
 name = "Crystal"
 globs = ["Crystal.+"]
+
+# Counterexample to uniqueness of minimal-surface integral boxes (Rotgé–Tenenbaum, arXiv 2602.02349)
+[[lean_lib]]
+name = "Box"
+globs = ["Box.+"]
