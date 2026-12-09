@@ -464,6 +464,24 @@ Then no element of M has degree 3.
   - BA=CE, ε=0: L_v⁻¹(B) = B·I(x) ∋ x forces vx = B ≠ v.
   - BA=CE, ε=1: B·I(x) = {BB, b, x} has 3 elements, but L_E⁻¹(B) has 2. ∎
 
+**Corollary (degree-4 elements are clones; proved).** In the same setting, let d(x) = 4.
+- Degree 3 does not occur, so every label in I(x) × O(x) other than x has degree 2, i.e. lies
+  in K.
+- Hence T(x) = O(x) ∖ H and T⁻(x) = I(x) ∖ H, both of size 2 = k, so P(x) holds.
+- Also K·x = K·t and x·K = t·K for a single t ∈ K. So x is a *clone* of t: say
+  (ax, bx, xa, xb) = (A, C, A, B) when t = a.
+- Then O(x) = {A, B, v₁, v₂} and I(x) = {A, C, w₁, w₂}, where v₁ = xA, v₂ = xC, w₁ = Ax and
+  w₂ = Bx all have degree N/4.
+- L_A⁻¹(x) = L_C⁻¹(x) = {v₁, v₂} and R_A⁻¹(x) = R_B⁻¹(x) = {w₁, w₂}.
+- Lemma 2 gives L_{v₁}⁻¹(A) = {a, AC, Aw₁, Aw₂} and R_{w₁}⁻¹(A) = {a, BA, v₁A, v₂A}, each with 4
+  distinct elements.
+- If {v₁, v₂} ∩ {w₁, w₂} = ∅, then xx = A, and x·wᵢ = σ(wᵢ), σ(wᵢ)·x = wᵢ for a bijection
+  σ : {w₁, w₂} → {v₁, v₂}.
+- If both vᵢ coincide with wⱼ's, then (x, x) has two minimum-degree midpoints, a contradiction.
+
+Clones do occur in genuine models (C4 × T × T has twelve, of degrees 4 and 8). So excluding them
+must use |K| = 2; SAT does so at orders 16, 24 and 32.
+
 This is the first piece of an order-independent treatment of k = 2. In the base case, the
 minimal degree in U ∖ K is 3 or 4. The degree-4 case (a "clone" x of an element of K, with
 |T(x)| = 2) and the |K| = 3 configurations remain. By SAT they die at every order tried.
