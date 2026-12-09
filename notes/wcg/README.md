@@ -215,6 +215,19 @@ and V ⊇ H be the classes over u_Q and h_Q.
 (II), (SQ), (TR) and H·H ⊆ K hold in every model checked. They are the single remaining gap
 between the results above and the full conjecture.
 
+## Lean
+
+- `lean/Wcg/Basic.lean` is checked with Lean 4.33.1 and Mathlib. It contains:
+  - the dual law;
+  - y ∈ xG ⟺ x ∈ Gy;
+  - the rotation identity and its mirror;
+  - the common-neighbour lemma and its mirror;
+  - Mehta's fibre bijection;
+  - Theorem 4 (`WCG.degree_uniform`).
+- `lean/Wcg/K1Equational.lean` checks every equational lemma used in Theorem 9: KS, T1, T4, T5,
+  T6, J1, J2, and ASSOC from twisted commutativity. Each step replays one step of the completion
+  prover's derivation, with the parent instances written out explicitly.
+
 ## Computer checks
 
 The models checked are the following.
