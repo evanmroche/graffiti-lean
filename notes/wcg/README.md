@@ -192,6 +192,29 @@ and V ⊇ H be the classes over u_Q and h_Q.
   models, and products with non-natural central groupoids. A SAT search (`search/wcg/sat/`) found
   no 16-element model with k = 2 and only two minimum-degree elements.
 
+**More proved facts.**
+- *Products versus midpoints.* For every 2-path a → v → z, d(az) ≤ d(v), with equality only if
+  v = az (Lemma 10). In particular d((xx)(xx)) ≤ d(x), with equality iff (xx)(xx) = x.
+- *Squares of K.* For u ∈ K, (uu)(uu) = u. Here u is a midpoint of (uu, uu) of the absolute
+  minimum degree. So squaring is injective on K, and sq(K) ⊆ H.
+- *Squares in H.* {w ∈ H : ww ∈ K} = sq(K). Indeed X := B·C, with X(w,w′) = [ww′ ∈ K], has
+  trace X = trace(CB) = trace J_K = |K|.
+- *(SQ) and its equivalents.* The following are equivalent:
+  - (SQ): every w ∈ H is the square of an element of K;
+  - |H| = |K|;
+  - H·H ⊆ K.
+- *Rectangles.* K × K is partitioned into the rectangles T⁻(w) × T(w), w ∈ H, and
+  |T(w) ∩ T⁻(w′)| ≤ 1. Hence |T(w)| ≤ k, and |K| = k² follows from
+  (II): w, w′ ∈ I(z) with z ∈ K implies ww′ ∈ K.
+- *Two-degree base case M = K ⊔ H.* With A (H→H), B (H→K) and C (K→H), we have
+  AB = CA = CB = J and X := BC ≤ J. Moreover X² = βγᵀ, AX = 1γᵀ and XA = β1ᵀ, where β_w = |T(w)|
+  and γ_w = |T⁻(w)|. The conjecture there is exactly X = J. All the identities listed are
+  consistent with X ≠ J (|K| = kb, |H| = k², D = k + b, b < k), so (SQ) needs more of E1485
+  than path counting.
+
+(II), (SQ), (TR) and H·H ⊆ K hold in every model checked. They are the single remaining gap
+between the results above and the full conjecture.
+
 ## Computer checks
 
 The models checked are the following.
