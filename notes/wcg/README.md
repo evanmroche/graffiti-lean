@@ -585,9 +585,12 @@ minimal degree in U ∖ K is 3 or 4. The degree-4 case (a "clone" x of an elemen
   Orders 25 = 5² and 26 = 2·13 (the 2p argument) are covered by earlier results.
 - **k = 2 at larger orders.** With `gen_deg8` and no structural assumption, all four k = 2
   configurations ((|K|,|H|) = (2,4) and the three (3,4) tables) are UNSAT at every even order
-  24–40 (`sat/k2_n4.out`). The slowest run is 101 s, at order 40 with |K| = 2. So a weak
-  central groupoid with minimum degree 2 and order ≤ 40 has exactly k² = 4 minimum-degree
-  elements, and therefore satisfies the structure theorem.
+  24–48 (`sat/k2_n4.out`, `sat/k2_n4b.out`). The slowest run is 414 s, at order 48 with
+  |K| = 2. Together with the orders ≤ 23 above: **a weak central groupoid with minimum degree 2
+  and order < 50 has exactly k² = 4 minimum-degree elements, so its order is 4·2^a.**
+  - A base-case-restricted encoding (`sat/gen_deg9.py`, BASE=1) saves only about 30% of the
+    clauses, so order 56 would need about 6 GB.
+  - Minimal k = 2 counterexamples need 8 | N, so the next open orders are 56, 72, 80, …
 - *Forcing a degree.* In the |K| = 2 configuration, an element of degree 3 is refuted almost
   instantly (0.0 / 0.5 / 1.3 s at orders 12 / 24 / 36). An element of degree 4 is refuted more
   slowly (0.2 / 9 / 84 s). By hand, a degree-3 element x has one of four H-signatures
