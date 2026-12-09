@@ -484,8 +484,13 @@ cell (p, r) is an x-cell exactly when T(p) ∩ T⁻(r) = ∅. So the two rows mu
   {h₂, h₃}. In both cases the two columns have the same T⁻-set ({a} or {b, c}).
 ∎
 
-So for k = 2 and |K| < 4 no element has degree 3. In the |K| = 3 base case, the minimal degree
-in U ∖ K is therefore 4 (with |x·K| ∈ {2, 3}) or 5.
+So for k = 2 and |K| < 4 no element has degree 3.
+
+*Consequence for |K| = 3.* |x·K| = 3 would need three H-elements with β = 1. Each table has only
+two (h₁ and h₃), so |x·K| = 2 for every x. Hence every degree-4 element is painter-minimal, with
+|T(x)| = |T⁻(x)| = 2 = k and an all-K-labelled H-block. This is the same clone-like structure as
+for |K| = 2. **So for k = 2 the whole question reduces to excluding degree-4 clone-like elements**
+(in the base case they are the minimal elements of U ∖ K).
 
 **Corollary (degree-4 elements are clones; proved).** In the same setting, let d(x) = 4.
 - Degree 3 does not occur, so every label in I(x) × O(x) other than x has degree 2, i.e. lies
