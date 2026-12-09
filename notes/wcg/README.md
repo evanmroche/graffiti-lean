@@ -215,6 +215,41 @@ and V ⊇ H be the classes over u_Q and h_Q.
 (II), (SQ), (TR) and H·H ⊆ K hold in every model checked. They are the single remaining gap
 between the results above and the full conjecture.
 
+**Tightness, rows, and a product formula.**
+- *Tight second edge.* If v → z is tight, then every 2-path w → v → z is good. Indeed, if
+  wz ≠ v, Lemma 10 gives d(wz) < d(v). But wz → z is an edge, so d(wz) ≥ N/d(z) = d(v).
+- *T(v) is the intersection of the rows.* Let S(a,v) = L_a⁻¹(v) for a ∈ I(v), and let T(v) be the
+  set of tight out-neighbours of v. Then T(v) = ⋂_{a∈I(v)} S(a,v).
+  - ⊆ is the previous item.
+  - ⊇: if z lies in every row, then R_z⁻¹(v) = I(v). So N/d(z) = d(v).
+- *K-rows.* For every x and every u ∈ K, the set x·I(u) is the fibre L_{ux}⁻¹(x) (Lemma 2), and it has
+  N/d(ux) = k elements. So L_x is injective on I(u), and T(x) ⊆ x·I(u). In particular |T(x)| ≤ k
+  for every x.
+- *Pentagon bijections.* Let u ∈ K, w ∈ O(u) and w′ ∈ I(u). Then R_{w′} : O(w) → I(w′) and
+  L_w : I(w′) → O(w) are mutually inverse bijections.
+  - E1485 with y = u gives w(xw′) = x for x ∈ O(w).
+  - E2162 with y = u gives (wx)w′ = x for x ∈ I(w′), using xu = w′ (tight second edge).
+- *Product formula.* ∏_x d(x) ≥ N^{N/2}. Equality holds if and only if
+  (TR) d(x)·d(xw) = N for all x ∈ M and w ∈ H.
+  - *Proof.* Fix u ∈ K. Each pentagon bijection pairs x ∈ O(w) with xw′ ∈ I(w′), and
+    d(x)·d(xw′) ≥ N on each pair.
+  - Sum log d over the k² pairs (w, w′) ∈ O(u) × I(u). Since M = ⊔_{w∈O(u)} O(w) =
+    ⊔_{w′∈I(u)} I(w′), this gives 2·Σ_x log d(x) ≥ N log N.
+  - Equality forces every pentagon edge to be tight, and H = ⋃_{u∈K} I(u).
+- *Consequence.* (TR) applied to x ∈ H gives H·H ⊆ K, hence the conjecture by the reduction above.
+  **So the conjecture follows from the inequality ∏_x d(x) ≤ N^{N/2}**: the geometric mean degree
+  is at most √N. Every model checked has equality.
+- *Two-degree base case.* Suppose every degree is k or D and Cg(K×K) has two classes U ⊇ K and
+  V ⊇ H. Then N = 2k².
+  - Here V ⊆ H. Each v ∈ V has exactly c/k out-neighbours in U, where c = |U| = |V| = N/2.
+  - Counting the edges into U gives k|K| + D(c − |K|) = c²/k, that is,
+    c² − 2c|K| + k²|K| = 0.
+  - A real root needs |K| ≥ k². Together with |K| ≤ k² this gives |K| = c = k².
+- *SAT (`sat/base3.py`, `sat/homT.py`).*
+  - Two-degree models with |K| = kb, |H| = k² and b < k do not exist for (k,b) = (3,1), (3,2)
+    and (4,1). These have orders 12, 15 and 20.
+  - No weak central groupoid of order 12 has a homomorphism onto T.
+
 ## Lean
 
 - `lean/Wcg/Basic.lean` is checked with Lean 4.33.1 and Mathlib. It contains:
