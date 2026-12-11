@@ -592,6 +592,7 @@ int main(int argc, char **argv) {
             }
             if (red && !(q.parents.size() == 1 && q.parents[0] < 0 && false)) {
                 q.alive = false;
+                NF.clear(); UPOOL.clear();   // cached normal forms may rely on the retired rule
                 PUSHKIND = 2; push_cand(q.l, q.r, a, a); PUSHKIND = 1; // re-enter for re-simplification
             } else keep.push_back(a);
         }
