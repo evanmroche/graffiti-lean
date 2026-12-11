@@ -1,0 +1,7 @@
+N=15 types=4 SAT=0 TIMEOUT=0 time=5s
+N=16 types=5 SAT=0 TIMEOUT=0 time=10s
+N=17 types=6 SAT=0 TIMEOUT=0 time=51s
+N=18 types=7 SAT=0 TIMEOUT=0 time=834s
+N=19 types=9 SAT=0 TIMEOUT=2 time=29952s
+N=19 L=18 : TIMEOUT
+N=19 L=8.5.5 : TIMEOUT

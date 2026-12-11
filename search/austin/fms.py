@@ -89,6 +89,13 @@ if law=='20911' and os.environ.get('DERIVED'):
         for a in R:
             for b in R:
                 for c in R: cl.append([-M(a,b,c),M(sg(a),sg(b),sg(c))])
+    if os.environ.get('CYCK'):
+        # impose an automorphism sigma fixing e=0 with K cycles of equal length on 1..N-1
+        K_=int(os.environ['CYCK']); m_=(N-1)//K_; assert m_*K_==N-1
+        sg=lambda t: 0 if t==0 else 1+((t-1)//m_)*m_+((t-1)%m_+1)%m_
+        for a in R:
+            for b in R:
+                for c in R: cl.append([-M(a,b,c),M(sg(a),sg(b),sg(c))])
     CT=os.environ.get('CT')
     if CT:
         # fix L = e* to a canonical permutation with cycle type CT on {1..N-1}
