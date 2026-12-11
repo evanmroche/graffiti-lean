@@ -323,12 +323,13 @@ struct CandCmp { bool operator()(const Cand &a, const Cand &b) const { if (a.w !
 static priority_queue<Cand, vector<Cand>, CandCmp> PASSIVE;
 static long long AGE = 0;
 static int MAXW = 40;
+static long long DISCARDED = 0;
 
 static int PUSHKIND = 1;
 void push_cand(int l, int r, int p1, int p2) {
     if (l == r) return;
     int w = W[l] + W[r];
-    if (W[l] > MAXW || W[r] > MAXW) return;
+    if (W[l] > MAXW || W[r] > MAXW) { DISCARDED++; return; }
     PASSIVE.push({w, AGE++, l, r, p1, p2, PUSHKIND});
 }
 
@@ -665,7 +666,7 @@ int main(int argc, char **argv) {
             return 0;
         }
     }
-    printf("NO PROOF (steps %lld, passive %zu)\n", steps, PASSIVE.size());
+    printf("NO PROOF (steps %lld, passive %zu, discarded %lld, active %zu)\n", steps, PASSIVE.size(), DISCARDED, ACTIVE.size());
     // dump active rules for inspection
     if (getenv("DUMP")) for (int a : ACTIVE) printf("A%d: %s %s %s\n", a, show(EQS[a].l).c_str(), EQS[a].oriented ? "->" : "=", show(EQS[a].r).c_str());
     return 0;
